@@ -37,7 +37,11 @@ build_package()
 install_package()
 {
 	cd "$TARGET" || exit 1
-	if ! make "$@" DESTDIR="$DESTDIR" install; then
+
+	docs=0
+	grep -qw 'man-docs' "$BUILD_LOGS/build_attributes" && docs=1
+
+	if ! make PREFIX="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" ENABLE_DOCS="$docs" DESTDIR="$DESTDIR" install; then
 		printf "install_package: ERROR: failed to install '%s'\n" "$PACKAGE_NAME"
 		reset_logs
 		exit 1
