@@ -4,10 +4,9 @@ PACKAGE_NAME='system/util-linux'
 DESCRIPTION='util-linux is a package of utilities distributed by the Linux Kernel Organization for use in a Linux operating system.'
 
 TARGET='util-linux'
-VERSION='2.42.4'
+VERSION='2.42'
 SOURCES="
-https://git.kernel.org/pub/scm/utils/util-linux/util-linux.git/snapshot/util-linux-${VERSION}.tar.gz
-https://github.com/util-linux/util-linux/archive/refs/tags/v${VERSION}.tar.gz
+https://www.kernel.org/pub/linux/utils/util-linux/v${VERSION}/util-linux-${VERSION}.4.tar.xz
 "
 
 BUILD_LOGS="/var/cache/knapp/installed/$PACKAGE_NAME"
