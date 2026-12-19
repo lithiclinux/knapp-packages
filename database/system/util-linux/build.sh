@@ -432,7 +432,6 @@ build_package()
 	done
 
 	cd "$TARGET" || exit 1
-	./autogen.sh || exit 1
 	./configure "$@" || exit 1
 	make "-j$JOBS" || exit 1
 
