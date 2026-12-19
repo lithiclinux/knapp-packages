@@ -3,7 +3,7 @@
 
 build_package()
 {
-	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --without-libarchive --without-diet-libc --disable-libuuid --disable-libblkid --disable-subset --disable-backtrace --disable-debugfs --disable-imager --disable-resizer --disable-defrag --disable-fsck --disable-e2initrd-helper --disable-tls --disable-uuidd --disable-mmp --disable-tdb --disable-bmap-stats --disable-bmap-stats-ops --disable-nls --disable-rpath --disable-largefile --disable-fuse2fs --disable-lto --disable-ubsan --disable-addrsan --disable-threadsan --disable-fuzzing --disable-year2038 --disable-profile --disable-gcov --disable-hardening --disable-jbd-debug --disable-blkid-debug --disable-testio-debug --disable-elf-shlibs --enable-symlink-install --enable-relative-symlinks --enable-symlink-build
+	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --without-libarchive --disable-libuuid --disable-libblkid --disable-subset --disable-backtrace --disable-debugfs --disable-imager --disable-resizer --disable-defrag --disable-fsck --disable-e2initrd-helper --disable-tls --disable-uuidd --disable-mmp --disable-tdb --disable-bmap-stats --disable-bmap-stats-ops --disable-nls --disable-rpath --disable-largefile --disable-fuse2fs --disable-lto --disable-ubsan --disable-addrsan --disable-threadsan --disable-fuzzing --disable-year2038 --disable-profile --disable-gcov --disable-hardening --disable-jbd-debug --disable-blkid-debug --disable-testio-debug --disable-elf-shlibs --enable-symlink-install --enable-relative-symlinks --enable-symlink-build
 
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
@@ -20,10 +20,10 @@ build_package()
 			'diet-libc')
 				set -- "$@" --with-diet-libc
 				;;
-			'libuuid')
+			'bundled-libuuid')
 				set -- "$@" --enable-libuuid
 				;;
-			'libblkid')
+			'bundled-libblkid')
 				set -- "$@" --enable-libblkid
 				;;
 			'subset')
