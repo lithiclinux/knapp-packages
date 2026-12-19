@@ -3,7 +3,7 @@
 
 build_package()
 {	
-	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" ENABLE_DOCS=0
+	set -- PREFIX="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" ENABLE_DOCS=0
 
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
