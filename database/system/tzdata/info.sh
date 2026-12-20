@@ -7,6 +7,7 @@ TARGET='tzdata'
 VERSION='2026f'
 SOURCES="
 https://data.iana.org/time-zones/releases/tzdata${VERSION}.tar.gz
+https://data.iana.org/time-zones/releases/tzcode${VERSION}.tar.gz
 "
 
 BUILD_LOGS="/var/cache/knapp/installed/$PACKAGE_NAME"
