@@ -3,7 +3,7 @@
 
 build_package()
 {
-	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --disable-silent-rules --disable-static --disable-pic
+	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --disable-silent-rules --disable-static --enable-pic
 
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
@@ -19,9 +19,6 @@ build_package()
 				;;
 			'static')
 				set -- "$@" --enable-static
-				;;
-			'pic')
-				set -- "$@" --enable-pic
 				;;
 			*)
 				printf "build_package: ERROR: unrecognized attribute '%s' for '%s'\n" "$attribute" "$PACKAGE_NAME"

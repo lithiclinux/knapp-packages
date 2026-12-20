@@ -10,4 +10,4 @@ https://github.com/void-linux/musl-obstack/archive/refs/tags/v${VERSION}.tar.gz
 "
 
 BUILD_LOGS="/var/cache/knapp/installed/$PACKAGE_NAME"
-BUILD_ATTRIBUTES='silent-rules static pic'
+BUILD_ATTRIBUTES='silent-rules static'
