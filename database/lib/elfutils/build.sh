@@ -3,7 +3,7 @@
 
 build_package()
 {	
-	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --enable-option-checking=fatal --without-biarch --without-libarchive --with-zlib --without-bzlib --without-lzma --without-zstd --disable-stacktrace --disable-year2038 --disable-demangler --disable-textrelcheck --disable-symbol-versioning --disable-nls --disable-rpath --disable-sanitize-memory --disable-largefile --disable-debugpred --disable-gprof --disable-gcov --disable-sanitize-undefined --disable-sanitize-address --disable-helgrind --disable-valgrind --disable-silent-rules
+	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS -Wno-error -DFNM_EXTMATCH=0" --enable-option-checking=fatal --without-biarch --without-libarchive --with-zlib --without-bzlib --without-lzma --without-zstd --disable-stacktrace --disable-year2038 --disable-demangler --disable-textrelcheck --disable-symbol-versioning --disable-nls --disable-rpath --disable-sanitize-memory --disable-largefile --disable-debugpred --disable-gprof --disable-gcov --disable-sanitize-undefined --disable-sanitize-address --disable-helgrind --disable-valgrind --disable-silent-rules
 
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
