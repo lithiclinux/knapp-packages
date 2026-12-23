@@ -67,4 +67,4 @@
 | `--without-quiche` | `quiche` | `--with-quiche` |
 | `--without-libuv` | `libuv` | `--with-libuv` |
 
-P.S. Every package must set `--enable-option-checking=fatal` with `--enable-option-checking=fatal` (no attribute).
+P.S. Every package must set `--enable-option-checking=fatal` with `--disable-dependency-tracking` (no attribute).
