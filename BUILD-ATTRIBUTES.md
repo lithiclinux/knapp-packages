@@ -66,5 +66,26 @@
 | `--without-nghttp3` | `nghttp3` | `--with-nghttp3` |
 | `--without-quiche` | `quiche` | `--with-quiche` |
 | `--without-libuv` | `libuv` | `--with-libuv` |
+| `--without-rrsync` | `rrsync` | `--with-rrsync` |
+| `--without-included-popt` | `included-popt` | `--with-included-popt` |
+| `--without-included-zlib` | `included-zlib` | `--with-included-zlib` |
+| `--without-secluded-args` | `secluded-args` | `--with-secluded-args` |
+| `--disable-profile` | `profile` | `--enable-profile` |
+| `--disable-coverage` | `coverage` | `--enable-coverage` |
+| `--enable-openat2` | `no-openat2` | `--disable-openat2` |
+| `--disable-md2man` | `md2man` | `--enable-md2man` |
+| `--disable-maintainer-mode` | `maintainer-mode` | `--enable-maintainer-mode` |
+| `--disable-roll-simd` | `roll-simd` | `--enable-roll-simd` |
+| `--disable-locale` | `locale` | `--enable-locale` |
+| `--disable-openssl` | `openssl` | `--enable-openssl` |
+| `--disable-md5-asm` | `md5-asm` | `--enable-md5-asm` |
+| `--disable-roll-asm` | `roll-asm` | `--enable-roll-asm` |
+| `--disable-xxhash` | `xxhash` | `--enable-xxhash` |
+| `--disable-lz4` | `lz4` | `--enable-lz4` |
+| `--disable-idn` | `idn` | `--enable-idn` |
+| `--disable-iconv-open` | `iconv-open` | `--enable-iconv-open` |
+| `--disable-iconv` | `iconv` | `--enable-iconv` |
+| `--disable-acl-support` | `acl-support` | `--enable-acl-support` |
+| `--disable-xattr-support` | `xattr-support` | `--enable-xattr-support` |
 
-P.S. Every package must set `--enable-option-checking=fatal` with `--disable-dependency-tracking` (no attribute).
+P.S. Every package must set `--enable-option-checking=fatal`, and `--disable-dependency-tracking` when `configure` supports it (no attributes).
