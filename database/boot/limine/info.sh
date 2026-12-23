@@ -10,4 +10,4 @@ https://github.com/Limine-Bootloader/Limine/releases/download/v${VERSION}/limine
 "
 
 BUILD_LOGS="/var/cache/knapp/installed/$PACKAGE_NAME"
-BUILD_ATTRIBUTES='all bios bios-cd bios-pxe uefi-ia32 uefi-x86-64 uefi-aarch64 uefi-riscv64 uefi-loongarch64 uefi-cd'
+BUILD_ATTRIBUTES='all bios bios-cd bios-pxe uefi-ia32 no-uefi-x86-64 uefi-aarch64 uefi-riscv64 uefi-loongarch64 uefi-cd werror'
