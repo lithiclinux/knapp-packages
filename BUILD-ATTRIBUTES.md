@@ -1,0 +1,70 @@
+# Build Attributes
+
+| `set --` | Attribute name | Flag added |
+|---|---|---|
+| `--enable-shared` | `no-shared` | `--disable-shared` |
+| `--disable-static` | `static` | `--enable-static` |
+| `--disable-docs` | `docs` | `--enable-docs` |
+| `--enable-specs` | `no-specs` | `--disable-specs` |
+| `--without-xmlto` | `xmlto` | `--with-xmlto` |
+| `--without-fop` | `fop` | `--with-fop` |
+| `--without-xsltproc` | `xsltproc` | `--with-xsltproc` |
+| `--without-perl` | `perl` | `--with-perl` |
+| `--without-lint` | `lint` | `--with-lint` |
+| `--disable-lint-library` | `lint-library` | `--enable-lint-library` |
+| `--disable-strict-compilation` | `strict-compilation` | `--enable-strict-compilation` |
+| `--enable-selective-werror` | `no-selective-werror` | `--disable-selective-werror` |
+| `--disable-silent-rules` | `silent-rules` | `--enable-silent-rules` |
+| `--disable-largefile` | `largefile` | `--enable-largefile` |
+| `--disable-year2038` | `year2038` | `--enable-year2038` |
+| `--enable-malloc0returnsnull` | `no-malloc0returnsnull` | `--disable-malloc0returnsnull` |
+| `--enable-ipv6` | `no-ipv6` | `--disable-ipv6` |
+| `--disable-local-transport` | `local-transport` | `--enable-local-transport` |
+| `--enable-unix-transport` | `no-unix-transport` | `--disable-unix-transport` |
+| `--enable-tcp-transport` | `no-tcp-transport` | `--disable-tcp-transport` |
+| `--without-libuuid` | `libuuid` | `--with-libuuid` |
+| `--without-launchd` | `launchd` | `--with-launchd` |
+| `--disable-xlocaledir` | `xlocaledir` | `--enable-xlocaledir` |
+| `--disable-loadable-i18n` | `loadable-i18n` | `--enable-loadable-i18n` |
+| `--enable-xkb` | `no-xkb` | `--disable-xkb` |
+| `--enable-xf86bigfont` | `no-xf86bigfont` | `--disable-xf86bigfont` |
+| `--enable-xcms` | `no-xcms` | `--disable-xcms` |
+| `--enable-xlocale` | `no-xlocale` | `--disable-xlocale` |
+| `--enable-loadable-xcursor` | `no-loadable-xcursor` | `--disable-loadable-xcursor` |
+| `--disable-debug` | `debug` | `--enable-debug` |
+| `--enable-optimize` | `no-optimize` | `--disable-optimize` |
+| `--enable-http` | `no-http` | `--disable-http` |
+| `--enable-ftp` | `no-ftp` | `--disable-ftp` |
+| `--enable-file` | `no-file` | `--disable-file` |
+| `--disable-ipfs` | `ipfs` | `--enable-ipfs` |
+| `--disable-ldap` | `ldap` | `--enable-ldap` |
+| `--disable-ldaps` | `ldaps` | `--enable-ldaps` |
+| `--disable-rtsp` | `rtsp` | `--enable-rtsp` |
+| `--enable-proxy` | `no-proxy` | `--disable-proxy` |
+| `--disable-dict` | `dict` | `--enable-dict` |
+| `--disable-telnet` | `telnet` | `--enable-telnet` |
+| `--disable-tftp` | `tftp` | `--enable-tftp` |
+| `--disable-pop3` | `pop3` | `--enable-pop3` |
+| `--disable-imap` | `imap` | `--enable-imap` |
+| `--disable-smtp` | `smtp` | `--enable-smtp` |
+| `--disable-gopher` | `gopher` | `--enable-gopher` |
+| `--disable-mqtt` | `mqtt` | `--enable-mqtt` |
+| `--disable-manual` | `manual` | `--enable-manual` |
+| `--disable-ca-native` | `ca-native` | `--enable-ca-native` |
+| `--disable-versioned-symbols` | `versioned-symbols` | `--enable-versioned-symbols` |
+| `--disable-aws` | `aws` | `--enable-aws` |
+| `--with-zlib` | `no-zlib` | `--without-zlib` |
+| `--with-zstd` | `no-zstd` | `--without-zstd` |
+| `--with-libpsl` | `no-libpsl` | `--without-libpsl` |
+| `--without-brotli` | `brotli` | `--with-brotli` |
+| `--without-libgsasl` | `libgsasl` | `--with-libgsasl` |
+| `--without-libssh2` | `libssh2` | `--with-libssh2` |
+| `--without-libssh` | `libssh` | `--with-libssh` |
+| `--without-libidn2` | `libidn2` | `--with-libidn2` |
+| `--without-nghttp2` | `nghttp2` | `--with-nghttp2` |
+| `--without-ngtcp2` | `ngtcp2` | `--with-ngtcp2` |
+| `--without-nghttp3` | `nghttp3` | `--with-nghttp3` |
+| `--without-quiche` | `quiche` | `--with-quiche` |
+| `--without-libuv` | `libuv` | `--with-libuv` |
+
+P.S. Every package must set `--enable-option-checking=fatal` with `--enable-option-checking=fatal` (no attribute).
