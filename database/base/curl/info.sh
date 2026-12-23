@@ -10,4 +10,4 @@ https://curl.se/download/curl-${VERSION}.tar.xz
 "
 
 BUILD_LOGS="/var/cache/knapp/installed/$PACKAGE_NAME"
-BUILD_ATTRIBUTES='silent-rules debug no-http no-ftp file ipfs ldap ldaps rtsp proxy dict telnet tftp pop3 imap smtp gopher mqtt manual docs ca-native ca-search ca-search-safe versioned-symbols sspi optimize aws libpsl zlib zstd brotli libgsasl libssh2 libssh libidn2 nghttp2 ngtcp2 nghttp3 quiche libuv'
+BUILD_ATTRIBUTES='no-shared static largefile no-ipv6 silent-rules debug no-optimize no-http no-ftp no-file ipfs ldap ldaps rtsp no-proxy dict telnet tftp pop3 imap smtp gopher mqtt manual docs ca-native versioned-symbols aws no-zlib no-zstd no-libpsl brotli libgsasl libssh2 libssh libidn2 nghttp2 ngtcp2 nghttp3 quiche libuv'

@@ -3,7 +3,7 @@
 
 build_package()
 {	
-	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --disable-silent-rules --disable-debug --enable-http --enable-ftp --disable-file --disable-ipfs --disable-ldap --disable-ldaps --disable-rtsp --disable-proxy --disable-dict --disable-telnet --disable-tftp --disable-pop3 --disable-imap --disable-smtp --disable-gopher --disable-mqtt --disable-manual --disable-docs --disable-ca-native --disable-ca-search --disable-ca-search-safe --disable-versioned-symbols --disable-sspi --disable-optimize --disable-aws --with-ssl --with-ca-bundle=/etc/ssl/certs/cacert.pem --without-libpsl --without-zlib --without-libssh2 --without-libssh --without-quiche --without-brotli --without-zstd --without-libgsasl --without-libidn2 --without-nghttp2 --without-ngtcp2 --without-nghttp3 --without-libuv
+	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --enable-option-checking=fatal --disable-dependency-tracking --enable-shared --disable-static --disable-largefile --enable-ipv6 --disable-silent-rules --disable-debug --enable-optimize --enable-http --enable-ftp --enable-file --disable-ipfs --disable-ldap --disable-ldaps --disable-rtsp --enable-proxy --disable-dict --disable-telnet --disable-tftp --disable-pop3 --disable-imap --disable-smtp --disable-gopher --disable-mqtt --disable-manual --disable-docs --disable-ca-native --disable-versioned-symbols --disable-aws --with-ssl --with-ca-bundle=/etc/ssl/certs/cacert.pem --with-zlib --with-zstd --with-libpsl --without-brotli --without-libgsasl --without-libssh2 --without-libssh --without-libidn2 --without-nghttp2 --without-ngtcp2 --without-nghttp3 --without-quiche --without-libuv
 
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
@@ -14,11 +14,26 @@ build_package()
 
 	for attribute in $KNAPP_BUILD_ATTRIBUTES; do
 		case "$attribute" in
+			'no-shared')
+				set -- "$@" --disable-shared
+				;;
+			'static')
+				set -- "$@" --enable-static
+				;;
+			'largefile')
+				set -- "$@" --enable-largefile
+				;;
+			'no-ipv6')
+				set -- "$@" --disable-ipv6
+				;;
 			'silent-rules')
 				set -- "$@" --enable-silent-rules
 				;;
 			'debug')
 				set -- "$@" --enable-debug
+				;;
+			'no-optimize')
+				set -- "$@" --disable-optimize
 				;;
 			'no-http')
 				set -- "$@" --disable-http
@@ -26,8 +41,8 @@ build_package()
 			'no-ftp')
 				set -- "$@" --disable-ftp
 				;;
-			'file')
-				set -- "$@" --enable-file
+			'no-file')
+				set -- "$@" --disable-file
 				;;
 			'ipfs')
 				set -- "$@" --enable-ipfs
@@ -41,8 +56,8 @@ build_package()
 			'rtsp')
 				set -- "$@" --enable-rtsp
 				;;
-			'proxy')
-				set -- "$@" --enable-proxy
+			'no-proxy')
+				set -- "$@" --disable-proxy
 				;;
 			'dict')
 				set -- "$@" --enable-dict
@@ -77,32 +92,20 @@ build_package()
 			'ca-native')
 				set -- "$@" --enable-ca-native
 				;;
-			'ca-search')
-				set -- "$@" --enable-ca-search
-				;;
-			'ca-search-safe')
-				set -- "$@" --enable-ca-search-safe
-				;;
 			'versioned-symbols')
 				set -- "$@" --enable-versioned-symbols
-				;;
-			'sspi')
-				set -- "$@" --enable-sspi
-				;;
-			'optimize')
-				set -- "$@" --enable-optimize
 				;;
 			'aws')
 				set -- "$@" --enable-aws
 				;;
-			'libpsl')
-				set -- "$@" --with-libpsl
+			'no-zlib')
+				set -- "$@" --without-zlib
 				;;
-			'zlib')
-				set -- "$@" --with-zlib
+			'no-zstd')
+				set -- "$@" --without-zstd
 				;;
-			'zstd')
-				set -- "$@" --with-zstd
+			'no-libpsl')
+				set -- "$@" --without-libpsl
 				;;
 			'brotli')
 				set -- "$@" --with-brotli
