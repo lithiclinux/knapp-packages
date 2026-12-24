@@ -2,9 +2,9 @@
 . /usr/lib/knapp/lib.sh
 
 build_package()
-{	
-	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --disable-silent-rules --disable-libmagic --disable-nls --disable-rpath --disable-browser --disable-color --disable-comment --disable-extra --disable-formatter --disable-help --disable-histories --disable-justify --disable-linter --disable-linenumbers --disable-mouse --disable-multibuffer --disable-nanorc --disable-operatingdir --disable-speller --disable-tabcomp --disable-wordcomp --disable-wrapping
-	
+{
+	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --enable-option-checking=fatal --disable-dependency-tracking --disable-silent-rules --disable-maintainer-mode --disable-debug --disable-tiny --disable-altrcname --disable-largefile --disable-year2038 --disable-libmagic --disable-nls --disable-rpath --disable-browser --disable-color --disable-comment --disable-extra --disable-formatter --disable-help --disable-histories --disable-justify --disable-linter --disable-linenumbers --disable-mouse --disable-multibuffer --disable-nanorc --disable-operatingdir --disable-speller --disable-tabcomp --disable-wordcomp --disable-wrapping --enable-utf8
+
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
 		exit 1
@@ -17,6 +17,9 @@ build_package()
 			'silent-rules')
 				set -- "$@" --enable-silent-rules
 				;;
+			'maintainer-mode')
+				set -- "$@" --enable-maintainer-mode
+				;;
 			'debug')
 				set -- "$@" --enable-debug
 				;;
@@ -25,6 +28,9 @@ build_package()
 				;;
 			'altrcname')
 				set -- "$@" --enable-altrcname
+				;;
+			'largefile')
+				set -- "$@" --enable-largefile
 				;;
 			'year2038')
 				set -- "$@" --enable-year2038
@@ -92,8 +98,8 @@ build_package()
 			'wrapping')
 				set -- "$@" --enable-wrapping
 				;;
-			'utf8')
-				set -- "$@" --enable-utf8
+			'no-utf8')
+				set -- "$@" --disable-utf8
 				;;
 			*)
 				printf "build_package: ERROR: unrecognized attribute '%s' for '%s'\n" "$attribute" "$PACKAGE_NAME"
@@ -103,11 +109,11 @@ build_package()
 		esac
 		printf '%s ' "$attribute" >> "$BUILD_LOGS/build_attributes"
 	done
-	
+
 	cd "$TARGET" || exit 1
 	./configure "$@" || exit 1
 	make "-j$JOBS" || exit 1
-	
+
 	date '+%Y-%m-%d %H:%M:%S' > "$BUILD_LOGS/date"
 }
 

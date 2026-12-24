@@ -2,9 +2,9 @@
 . /usr/lib/knapp/lib.sh
 
 build_package()
-{	
-	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --without-x --enable-fail-if-missing
-	
+{
+	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --enable-option-checking=fatal --enable-fail-if-missing --enable-gui=no --without-x --without-wayland --enable-luainterp=no --without-luajit --disable-cscope --enable-multibyte --disable-xim --disable-fontset --disable-year2038 --disable-largefile --disable-nls --disable-acl --enable-gpm=no --disable-netbeans --disable-channel --disable-canberra --disable-libsodium --disable-selinux --disable-smack
+
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
 		exit 1
@@ -14,11 +14,14 @@ build_package()
 
 	for attribute in $KNAPP_BUILD_ATTRIBUTES; do
 		case "$attribute" in
-			'wayland')
-				set -- "$@" --with-wayland
+			'gui')
+				set -- "$@" --enable-gui=auto
 				;;
 			'x')
 				set -- "$@" --with-x
+				;;
+			'wayland')
+				set -- "$@" --with-wayland
 				;;
 			'lua')
 				set -- "$@" --enable-luainterp=yes
@@ -29,8 +32,8 @@ build_package()
 			'cscope')
 				set -- "$@" --enable-cscope
 				;;
-			'multibyte')
-				set -- "$@" --enable-multibyte
+			'no-multibyte')
+				set -- "$@" --disable-multibyte
 				;;
 			'xim')
 				set -- "$@" --enable-xim
@@ -41,6 +44,36 @@ build_package()
 			'year2038')
 				set -- "$@" --enable-year2038
 				;;
+			'largefile')
+				set -- "$@" --enable-largefile
+				;;
+			'nls')
+				set -- "$@" --enable-nls
+				;;
+			'acl')
+				set -- "$@" --enable-acl
+				;;
+			'gpm')
+				set -- "$@" --enable-gpm=yes
+				;;
+			'netbeans')
+				set -- "$@" --enable-netbeans
+				;;
+			'channel')
+				set -- "$@" --enable-channel
+				;;
+			'canberra')
+				set -- "$@" --enable-canberra
+				;;
+			'libsodium')
+				set -- "$@" --enable-libsodium
+				;;
+			'selinux')
+				set -- "$@" --enable-selinux
+				;;
+			'smack')
+				set -- "$@" --enable-smack
+				;;
 			*)
 				printf "build_package: ERROR: unrecognized attribute '%s' for '%s'\n" "$attribute" "$PACKAGE_NAME"
 				reset_logs
@@ -49,11 +82,11 @@ build_package()
 		esac
 		printf '%s ' "$attribute" >> "$BUILD_LOGS/build_attributes"
 	done
-	
+
 	cd "$TARGET" || exit 1
 	./configure "$@" || exit 1
 	make "-j$JOBS" || exit 1
-	
+
 	date '+%Y-%m-%d %H:%M:%S' > "$BUILD_LOGS/date"
 }
 
