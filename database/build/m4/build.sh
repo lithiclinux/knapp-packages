@@ -2,8 +2,8 @@
 . /usr/lib/knapp/lib.sh
 
 build_package()
-{	
-	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --enable-option-checking=fatal --without-dmalloc --without-libsigsegv --disable-assert --disable-rpath --disable-changeword --disable-nls --disable-year2038 --disable-c++ --disable-largefile --disable-silent-rules
+{
+	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --enable-option-checking=fatal --disable-dependency-tracking --without-dmalloc --without-libsigsegv --disable-assert --disable-rpath --disable-changeword --disable-nls --disable-year2038 --disable-c++ --disable-largefile --disable-silent-rules
 
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"

@@ -10,4 +10,4 @@ https://github.com/Kitware/CMake/releases/download/v${VERSION}/cmake-${VERSION}.
 "
 
 BUILD_LOGS="/var/cache/knapp/installed/$PACKAGE_NAME"
-BUILD_ATTRIBUTES='sphinx-info sphinx-man sphinx-html sphinx-html-copybutton sphinx-qthelp sphinx-latexpdf debugger system-cppdap system-curl system-expat system-jsoncpp system-zlib system-bzip2 system-liblzma system-nghttp2 system-zstd system-libarchive system-librhash system-libuv'
+BUILD_ATTRIBUTES='sphinx-info sphinx-man sphinx-html sphinx-html-copybutton sphinx-qthelp sphinx-latexpdf debugger system-libs system-cppdap system-curl system-expat system-jsoncpp system-zlib system-bzip2 system-liblzma system-nghttp2 system-zstd system-libarchive system-librhash system-libuv'

@@ -12,4 +12,4 @@ https://mirrors.tuna.tsinghua.edu.cn/gnu/bison/bison-${VERSION}.tar.xz
 "
 
 BUILD_LOGS="/var/cache/knapp/installed/$PACKAGE_NAME"
-BUILD_ATTRIBUTES='silent-rules largefile year2038 rpath yacc assert relocatable nls'
+BUILD_ATTRIBUTES='silent-rules largefile year2038 rpath yacc assert no-relocatable nls'

@@ -3,8 +3,8 @@
 
 build_package()
 {
-	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --disable-nls --disable-rpath --disable-case-insensitive-file-system --disable-largefile --disable-year2038 --disable-silent-rules --disable-load --disable-posix-spawn --without-dmalloc --without-guile --enable-option-checking
-	
+	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --enable-option-checking=fatal --disable-dependency-tracking --disable-nls --disable-rpath --disable-case-insensitive-file-system --disable-largefile --disable-year2038 --disable-silent-rules --disable-load --disable-posix-spawn --without-dmalloc --without-guile --enable-job-server
+
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
 		exit 1
@@ -43,6 +43,9 @@ build_package()
 				;;
 			'guile')
 				set -- "$@" --with-guile
+				;;
+			'no-job-server')
+				set -- "$@" --disable-job-server
 				;;
 			*)
 				printf "build_package: ERROR: unrecognized attribute '%s' for '%s'\n" "$attribute" "$PACKAGE_NAME"

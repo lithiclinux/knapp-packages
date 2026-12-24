@@ -2,8 +2,8 @@
 . /usr/lib/knapp/lib.sh
 
 build_package()
-{	
-	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --enable-option-checking=fatal --disable-gdb --disable-debug --disable-profiling --disable-largefile --disable-panic-abort --disable-pdf-compression --disable-gc --disable-lto --disable-sanitizer --disable-pedantic --disable-werror --disable-suggestions --disable-year2038
+{
+	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --enable-option-checking=fatal --disable-gdb --disable-debug --disable-profiling --disable-largefile --disable-panic-abort --disable-pdf-compression --enable-gc --disable-lto --disable-sanitizer --disable-pedantic --disable-werror --disable-suggestions --disable-year2038
 
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
@@ -32,8 +32,8 @@ build_package()
 			'pdf-compression')
 				set -- "$@" --enable-pdf-compression
 				;;
-			'gc')
-				set -- "$@" --enable-gc
+			'no-gc')
+				set -- "$@" --disable-gc
 				;;
 			'lto')
 				set -- "$@" --enable-lto
@@ -43,6 +43,9 @@ build_package()
 				;;
 			'pedantic')
 				set -- "$@" --enable-pedantic
+				;;
+			'werror')
+				set -- "$@" --enable-werror
 				;;
 			'suggestions')
 				set -- "$@" --enable-suggestions

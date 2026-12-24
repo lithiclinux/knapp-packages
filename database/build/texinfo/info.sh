@@ -12,4 +12,4 @@ https://mirrors.tuna.tsinghua.edu.cn/gnu/texinfo/texinfo-${VERSION}.tar.xz
 "
 
 BUILD_LOGS="/var/cache/knapp/installed/$PACKAGE_NAME"
-BUILD_ATTRIBUTES='silent-rules rpath nls perl-xs xs-perl-libintl c-texi2any perl-api-texi-build year2038'
+BUILD_ATTRIBUTES='silent-rules largefile rpath nls perl-xs xs-perl-libintl using-c-texi2any perl-api-texi-build year2038'

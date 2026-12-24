@@ -7,8 +7,8 @@ TARGET='automake'
 VERSION='1.19'
 SOURCES="
 https://ftpmirror.gnu.org/automake/automake-${VERSION}.tar.xz
-https://mirrors.kernel.org/gnu/automake/automake-${VERSION}.tar.gz
-https://mirrors.tuna.tsinghua.edu.cn/gnu/automake/automake-${VERSION}.tar.gz
+https://mirrors.kernel.org/gnu/automake/automake-${VERSION}.tar.xz
+https://mirrors.tuna.tsinghua.edu.cn/gnu/automake/automake-${VERSION}.tar.xz
 "
 
 BUILD_LOGS="/var/cache/knapp/installed/$PACKAGE_NAME"

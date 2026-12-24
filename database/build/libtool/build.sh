@@ -2,8 +2,8 @@
 . /usr/lib/knapp/lib.sh
 
 build_package()
-{	
-	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --enable-option-checking=fatal --disable-silent-rules --disable-ltdl-install --disable-static --disable-pic
+{
+	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --enable-option-checking=fatal --disable-dependency-tracking --disable-silent-rules --disable-ltdl-install --enable-shared --disable-static
 
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
@@ -20,11 +20,11 @@ build_package()
 			'ltdl-install')
 				set -- "$@" --enable-ltdl-install
 				;;
+			'no-shared')
+				set -- "$@" --disable-shared
+				;;
 			'static')
 				set -- "$@" --enable-static
-				;;
-			'pic')
-				set -- "$@" --enable-pic
 				;;
 			*)
 				printf "build_package: ERROR: unrecognized attribute '%s' for '%s'\n" "$attribute" "$PACKAGE_NAME"

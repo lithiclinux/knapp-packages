@@ -35,8 +35,11 @@ build_package()
 install_package()
 {
 	cd "$TARGET" || exit 1
-	mkdir -p "$DESTDIR$PREFIX/bin" || exit 1
-	install -m 755 meson.pyz "$DESTDIR$PREFIX/bin/meson" || exit 1
+	if ! { mkdir -p "$DESTDIR$PREFIX/bin" && install -m 755 meson.pyz "$DESTDIR$PREFIX/bin/meson"; }; then
+		printf "install_package: ERROR: failed to install '%s'\n" "$PACKAGE_NAME"
+		reset_logs
+		exit 1
+	fi
 }
 
 case "$1" in

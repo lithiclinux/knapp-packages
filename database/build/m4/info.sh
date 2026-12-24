@@ -6,7 +6,7 @@ DESCRIPTION='GNU M4 is an implementation of the traditional Unix macro processor
 TARGET='m4'
 VERSION='1.4.21'
 SOURCES="
-https://ftp.gnu.org/gnu/m4/m4-${VERSION}.tar.xz
+https://ftpmirror.gnu.org/m4/m4-${VERSION}.tar.xz
 https://mirrors.kernel.org/gnu/m4/m4-${VERSION}.tar.xz
 https://mirrors.tuna.tsinghua.edu.cn/gnu/m4/m4-${VERSION}.tar.xz
 "

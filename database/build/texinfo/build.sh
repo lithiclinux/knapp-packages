@@ -2,9 +2,9 @@
 . /usr/lib/knapp/lib.sh
 
 build_package()
-{	
-	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --disable-silent-rules --disable-rpath --disable-nls --disable-perl-xs --disable-xs-perl-libintl --disable-using-c-texi2any --disable-perl-api-texi-build --disable-year2038
-	
+{
+	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --enable-option-checking=fatal --disable-dependency-tracking --disable-silent-rules --disable-largefile --disable-rpath --disable-nls --disable-perl-xs --disable-xs-perl-libintl --disable-using-c-texi2any --disable-perl-api-texi-build --disable-year2038
+
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
 		exit 1
@@ -16,6 +16,9 @@ build_package()
 		case "$attribute" in
 			'silent-rules')
 				set -- "$@" --enable-silent-rules
+				;;
+			'largefile')
+				set -- "$@" --enable-largefile
 				;;
 			'rpath')
 				set -- "$@" --enable-rpath
@@ -29,7 +32,7 @@ build_package()
 			'xs-perl-libintl')
 				set -- "$@" --enable-xs-perl-libintl
 				;;
-			'c-texi2any')
+			'using-c-texi2any')
 				set -- "$@" --enable-using-c-texi2any
 				;;
 			'perl-api-texi-build')

@@ -3,7 +3,7 @@
 
 build_package()
 {
-	set -- --no-system-libs --no-debugger --no-system-cppdap --no-system-curl --no-system-expat --no-system-jsoncpp --no-system-zlib --no-system-bzip2 --no-system-liblzma --no-system-nghttp2 --no-system-zstd --no-system-libarchive --no-system-librhash --no-system-libuv
+	set -- --prefix="$PREFIX" --parallel="$JOBS" --no-system-libs --no-debugger --no-system-cppdap --no-system-curl --no-system-expat --no-system-jsoncpp --no-system-zlib --no-system-bzip2 --no-system-liblzma --no-system-nghttp2 --no-system-zstd --no-system-libarchive --no-system-librhash --no-system-libuv
 
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
@@ -34,6 +34,9 @@ build_package()
 				;;
 			'debugger')
 				set -- "$@" --debugger
+				;;
+			'system-libs')
+				set -- "$@" --system-libs --system-cppdap --system-curl --system-expat --system-jsoncpp --system-zlib --system-bzip2 --system-liblzma --system-nghttp2 --system-zstd --system-libarchive --system-librhash --system-libuv
 				;;
 			'system-cppdap')
 				set -- "$@" --system-cppdap
@@ -81,7 +84,7 @@ build_package()
 	done
 
 	cd "$TARGET" || exit 1
-	./configure "$@" || exit 1
+	CC="$CC" CFLAGS="$CFLAGS" ./configure "$@" || exit 1
 	make "-j$JOBS" || exit 1
 
 	date '+%Y-%m-%d %H:%M:%S' > "$BUILD_LOGS/date"
