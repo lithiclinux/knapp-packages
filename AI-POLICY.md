@@ -24,13 +24,7 @@ Contributors are not required to disclose the use of AI in their contribution.
 
 ## Project convention
 
-All build attributes must follow the rules defined in [BUILD-ATTRIBUTES.md](BUILD-ATTRIBUTES.md).
-
-If a build attribute isn't listed in `BUILD-ATTRIBUTES.md`, define it following the existing naming and flag conventions. Consistency between packages must be maintained.
-
 If a package needs build attributes that are not listed in `BUILD-ATTRIBUTES.md`, AI must list them and wait for the contributor's approval before generating anything.
-
-P.S. Maintainers may revise an attribute whenever they consider it inappropriate. Such changes must also preserve consistency between existing packages.
 
 ## Automated Agents
 
