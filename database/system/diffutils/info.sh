@@ -8,8 +8,8 @@ VERSION='3.9'
 SOURCES="
 https://ftpmirror.gnu.org/diffutils/diffutils-${VERSION}.tar.xz
 https://mirrors.kernel.org/gnu/diffutils/diffutils-${VERSION}.tar.xz
-https://https://mirrors.tuna.tsinghua.edu.cn/gnu/diffutils/diffutils-${VERSION}.tar.xz
+https://mirrors.tuna.tsinghua.edu.cn/gnu/diffutils/diffutils-${VERSION}.tar.xz
 "
 
 BUILD_LOGS="/var/cache/knapp/installed/$PACKAGE_NAME"
-BUILD_ATTRIBUTES='silent-rules largefile year2038 nls rpath'
+BUILD_ATTRIBUTES='libsigsegv silent-rules largefile year2038 nls rpath'

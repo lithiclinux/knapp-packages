@@ -3,7 +3,7 @@
 
 build_package()
 {	
-	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --without-emacs --without-git --without-cvs --without-bzip2 --without-xz --without-libsmack --without-selinux --disable-xattr --disable-libasprintf --disable-year2038 --disable-curses --disable-namespacing --disable-openmp --disable-acl --disable-nls --disable-rpath --disable-d --disable-c++ --disable-largefile --disable-java --disable-silent-rules --with-included-regex --enable-option-checking
+	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --without-emacs --without-git --without-cvs --without-bzip2 --without-xz --without-libsmack --without-selinux --disable-xattr --disable-libasprintf --disable-year2038 --disable-curses --enable-namespacing --disable-openmp --disable-acl --disable-nls --disable-rpath --disable-d --disable-c++ --disable-largefile --disable-java --disable-silent-rules --with-included-regex --enable-option-checking=fatal --disable-dependency-tracking --enable-shared --disable-static --enable-relocatable --disable-modula2 --disable-go --disable-csharp
 
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
@@ -14,6 +14,24 @@ build_package()
 
 	for attribute in $KNAPP_BUILD_ATTRIBUTES; do
 		case "$attribute" in
+			'no-shared')
+				set -- "$@" --disable-shared
+				;;
+			'static')
+				set -- "$@" --enable-static
+				;;
+			'no-relocatable')
+				set -- "$@" --disable-relocatable
+				;;
+			'modula2')
+				set -- "$@" --enable-modula2
+				;;
+			'go')
+				set -- "$@" --enable-go
+				;;
+			'csharp')
+				set -- "$@" --enable-csharp
+				;;
 			'emacs')
 				set -- "$@" --with-emacs
 				;;
@@ -47,8 +65,8 @@ build_package()
 			'curses')
 				set -- "$@" --enable-curses
 				;;
-			'namespacing')
-				set -- "$@" --enable-namespacing
+			'no-namespacing')
+				set -- "$@" --disable-namespacing
 				;;
 			'openmp')
 				set -- "$@" --enable-openmp
@@ -79,9 +97,6 @@ build_package()
 				;;
 			'no-included-regex')
 				set -- "$@" --without-included-regex
-				;;
-			'no-option-checking')
-				set -- "$@" --disable-option-checking
 				;;
 			*)
 				printf "build_package: ERROR: unrecognized attribute '%s' for '%s'\n" "$attribute" "$PACKAGE_NAME"

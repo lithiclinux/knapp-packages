@@ -48,7 +48,7 @@ build_package()
 	done
 
 	cd "$TARGET" || exit 1
-	make TOPDIR="$PREFIX" TZDIR="$PREFIX/share/zoneinfo" CC="$CC" CFLAGS="$CFLAGS" "-j$JOBS" || exit 1
+	make USRDIR="${PREFIX#/}" TZDIR="$PREFIX/share/zoneinfo" CC="$CC" CFLAGS="$CFLAGS" "-j$JOBS" || exit 1
 
 	date '+%Y-%m-%d %H:%M:%S' > "$BUILD_LOGS/date"
 }
@@ -58,7 +58,7 @@ build_package()
 install_package()
 {
 	cd "$TARGET" || exit 1
-	if ! make TOPDIR="$PREFIX" TZDIR="$PREFIX/share/zoneinfo" CC="$CC" CFLAGS="$CFLAGS" DESTDIR="$DESTDIR" install; then
+	if ! make USRDIR="${PREFIX#/}" TZDIR="$PREFIX/share/zoneinfo" CC="$CC" CFLAGS="$CFLAGS" DESTDIR="$DESTDIR" install; then
 		printf "install_package: ERROR: failed to install '%s'\n" "$PACKAGE_NAME"
 		reset_logs
 		exit 1

@@ -11,4 +11,4 @@ https://git.kernel.org/pub/scm/network/iproute2/iproute2.git/snapshot/iproute2-$
 "
 
 BUILD_LOGS="/var/cache/knapp/installed/$PACKAGE_NAME"
-BUILD_ATTRIBUTES='color-auto color-always'
+BUILD_ATTRIBUTES='libbpf color-auto color-always'

@@ -3,7 +3,7 @@
 
 build_package()
 {	
-	set -- --prefix="$PREFIX" -Dasserts=false -Dchecks=false -Dintrusive_tests=false -Dinstalled_tests=false -Dtools=false -Dtraditional_activation=true -Dverbose_mode=false
+	set -- --prefix="$PREFIX" -Dasserts=false -Dchecks=true -Dintrusive_tests=false -Dinstalled_tests=false -Dtools=true -Dtraditional_activation=true -Dverbose_mode=false -Ddoxygen_docs=disabled -Dxml_docs=disabled -Dducktype_docs=disabled
 	
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
@@ -14,11 +14,20 @@ build_package()
 
 	for attribute in $KNAPP_BUILD_ATTRIBUTES; do
 		case "$attribute" in
+			'doxygen-doc')
+				set -- "$@" -Ddoxygen_docs=enabled
+				;;
+			'xml-docs')
+				set -- "$@" -Dxml_docs=enabled
+				;;
+			'ducktype-docs')
+				set -- "$@" -Dducktype_docs=enabled
+				;;
 			'asserts')
 				set -- "$@" -Dasserts=true
 				;;
-			'checks')
-				set -- "$@" -Dchecks=true
+			'no-checks')
+				set -- "$@" -Dchecks=false
 				;;
 			'intrusive-tests')
 				set -- "$@" -Dintrusive_tests=true
@@ -26,8 +35,8 @@ build_package()
 			'installed-tests')
 				set -- "$@" -Dinstalled_tests=true
 				;;
-			'tools')
-				set -- "$@" -Dtools=true
+			'no-tools')
+				set -- "$@" -Dtools=false
 				;;
 			'verbose-mode')
 				set -- "$@" -Dverbose_mode=true

@@ -3,7 +3,7 @@
 
 build_package()
 {
-	set -- -de -Dprefix="$PREFIX" -Dcc="$CC" -Doptimize="$CFLAGS" -Dman1dir=none -Dman3dir=none
+	set -- -de -Dprefix="$PREFIX" -Dcc="$CC" -Doptimize="$CFLAGS" -Dman1dir=none -Dman3dir=none -Dusethreads -Duseshrplib
 
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
@@ -14,10 +14,16 @@ build_package()
 
 	for attribute in $KNAPP_BUILD_ATTRIBUTES; do
 		case "$attribute" in
+			'no-threads')
+				set -- "$@" -Uusethreads
+				;;
+			'no-shared')
+				set -- "$@" -Uuseshrplib
+				;;
 			'quiet')
 				set -- "$@" -s
 				;;
-			'man-pages')
+			'manpages')
 				set -- "$@" -Dman1dir="$PREFIX/share/man/man1" -Dman3dir="$PREFIX/share/man/man3"
 				;;
 			*)
@@ -43,7 +49,7 @@ install_package()
 {
 	cd "$TARGET" || exit 1
 	target=install.perl
-	grep -qw 'man-pages' "$BUILD_LOGS/build_attributes" && target=install
+	grep -qw 'manpages' "$BUILD_LOGS/build_attributes" && target=install
 	if ! DESTDIR="$DESTDIR" make "$target"; then
 		printf "install_package: ERROR: failed to install '%s'\n" "$PACKAGE_NAME"
 		reset_logs

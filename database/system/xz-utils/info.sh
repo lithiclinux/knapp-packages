@@ -6,8 +6,8 @@ DESCRIPTION='XZ Utils are a complete C99 implementation of the .xz file format. 
 TARGET='xz-utils'
 VERSION='5.8.3'
 SOURCES="
-https://github.com//tukaani-project/xz/releases/download/v${VERSION}/xz-${VERSION}.tar.xz
+https://github.com/tukaani-project/xz/releases/download/v${VERSION}/xz-${VERSION}.tar.xz
 "
 
 BUILD_LOGS="/var/cache/knapp/installed/$PACKAGE_NAME"
-BUILD_ATTRIBUTES='debug microlzma lzip small doc doxygen silent-rules nls rpath largefile year2038'
+BUILD_ATTRIBUTES='no-shared static debug microlzma lzip small doc doxygen silent-rules nls rpath largefile year2038'

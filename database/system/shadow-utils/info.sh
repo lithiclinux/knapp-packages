@@ -10,4 +10,4 @@ https://github.com/shadow-maint/shadow/releases/download/${VERSION}/shadow-${VER
 "
 
 BUILD_LOGS="/var/cache/knapp/installed/$PACKAGE_NAME"
-BUILD_ATTRIBUTES='silent-rules largefile man lastlog nls rpath audit libpam btrfs selinux acl skey tcb bcrypt yescrypt nscd sssd su libbsd fcaps'
+BUILD_ATTRIBUTES='no-shared static year2038 silent-rules largefile man lastlog nls rpath audit libpam btrfs selinux acl skey tcb no-bcrypt yescrypt nscd sssd su libbsd fcaps'

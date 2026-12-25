@@ -3,7 +3,7 @@
 
 build_package()
 {
-	set -- --prefix="$PREFIX" -Dmanpages=false -Ddocs=false -Dlogging=false -Ddebug-messages=false -Dopenssl=disabled -Dzstd=disabled -Dxz=disabled -Dzlib=disabled -Dbuild-tests=false -Dtools=true
+	set -- --prefix="$PREFIX" -Dmanpages=false -Ddocs=false -Dlogging=true -Ddebug-messages=false -Dopenssl=disabled -Dzstd=enabled -Dxz=disabled -Dzlib=disabled -Dbuild-tests=false -Dtools=true
 
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
@@ -20,8 +20,8 @@ build_package()
 			'docs')
 				set -- "$@" -Ddocs=true
 				;;
-			'logging')
-				set -- "$@" -Dlogging=true
+			'no-logging')
+				set -- "$@" -Dlogging=false
 				;;
 			'debug-messages')
 				set -- "$@" -Ddebug-messages=true
@@ -29,8 +29,8 @@ build_package()
 			'openssl')
 				set -- "$@" -Dopenssl=enabled
 				;;
-			'zstd')
-				set -- "$@" -Dzstd=enabled
+			'no-zstd')
+				set -- "$@" -Dzstd=disabled
 				;;
 			'xz')
 				set -- "$@" -Dxz=enabled

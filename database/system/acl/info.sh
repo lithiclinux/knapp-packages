@@ -12,4 +12,4 @@ https://www.mirrorservice.org/sites/download.savannah.gnu.org/releases/acl/acl-$
 "
 
 BUILD_LOGS="/var/cache/knapp/installed/$PACKAGE_NAME"
-BUILD_ATTRIBUTES='silent-rules debug year2038 nls static rpath'
+BUILD_ATTRIBUTES='no-shared largefile silent-rules debug year2038 nls static rpath'

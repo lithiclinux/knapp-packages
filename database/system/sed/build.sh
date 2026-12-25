@@ -3,7 +3,7 @@
 
 build_package()
 {	
-	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" FORCE_UNSAFE_CONFIGURE=1 --disable-silent-rules --disable-largefile --disable-nls --disable-rpath --disable-acl --enable-i18n --disable-xattr --disable-assert --disable-year2038
+	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" FORCE_UNSAFE_CONFIGURE=1 --disable-silent-rules --disable-largefile --disable-nls --disable-rpath --disable-acl --enable-i18n --disable-xattr --disable-assert --disable-year2038 --enable-option-checking=fatal --disable-dependency-tracking --without-selinux --without-libsmack
 
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
@@ -14,6 +14,12 @@ build_package()
 
 	for attribute in $KNAPP_BUILD_ATTRIBUTES; do
 		case "$attribute" in
+			'selinux')
+				set -- "$@" --with-selinux
+				;;
+			'libsmack')
+				set -- "$@" --with-libsmack
+				;;
 			'silent-rules')
 				set -- "$@" --enable-silent-rules
 				;;

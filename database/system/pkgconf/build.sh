@@ -3,7 +3,7 @@
 
 build_package()
 {	
-	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --disable-silent-rules --disable-year2038 --disable-largefile
+	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --enable-option-checking=fatal --disable-dependency-tracking --enable-shared --disable-static --disable-silent-rules --disable-year2038 --disable-largefile
 
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
@@ -14,6 +14,12 @@ build_package()
 
 	for attribute in $KNAPP_BUILD_ATTRIBUTES; do
 		case "$attribute" in
+			'no-shared')
+				set -- "$@" --disable-shared
+				;;
+			'static')
+				set -- "$@" --enable-static
+				;;
 			'silent-rules')
 				set -- "$@" --enable-silent-rules
 				;;
@@ -50,7 +56,7 @@ install_package()
 		exit 1
 	fi
 
-	ln -sf pkgconf $PREFIX/bin/pkg-config || exit 1
+	ln -sf pkgconf "$DESTDIR$PREFIX/bin/pkg-config" || exit 1
 }
 
 case "$1" in

@@ -10,4 +10,4 @@ https://dbus.freedesktop.org/releases/dbus/dbus-${VERSION}.tar.xz
 "
 
 BUILD_LOGS="/var/cache/knapp/installed/$PACKAGE_NAME"
-BUILD_ATTRIBUTES='asserts checks intrusive-tests installed-tests tools verbose-mode'
+BUILD_ATTRIBUTES='doxygen-doc xml-docs ducktype-docs asserts no-checks intrusive-tests installed-tests no-tools verbose-mode'

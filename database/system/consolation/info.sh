@@ -6,7 +6,7 @@ DESCRIPTION='Consolation is a daemon that provide copy-paste and scrolling suppo
 TARGET='consolation'
 VERSION='0.0.10'
 SOURCES="
-https://salsa.debian.org/consolation-team/consolation/-/archive/consolation-0.0.10/consolation-consolation-${VERSION}.tar.gz
+https://salsa.debian.org/consolation-team/consolation/-/archive/consolation-${VERSION}/consolation-consolation-${VERSION}.tar.gz
 "
 
 BUILD_LOGS="/var/cache/knapp/installed/$PACKAGE_NAME"

@@ -10,4 +10,4 @@ https://github.com/pkgconf/pkgconf/releases/download/pkgconf-${VERSION}/pkgconf-
 "
 
 BUILD_LOGS="/var/cache/knapp/installed/$PACKAGE_NAME"
-BUILD_ATTRIBUTES='silent-rules year2038 largefile'
+BUILD_ATTRIBUTES='no-shared static silent-rules year2038 largefile'

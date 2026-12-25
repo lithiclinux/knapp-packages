@@ -3,7 +3,7 @@
 
 build_package()
 {
-	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --without-libarchive --disable-libuuid --disable-libblkid --disable-subset --disable-backtrace --disable-debugfs --disable-imager --disable-resizer --disable-defrag --disable-fsck --disable-e2initrd-helper --disable-tls --disable-uuidd --disable-mmp --disable-tdb --disable-bmap-stats --disable-bmap-stats-ops --disable-nls --disable-rpath --disable-largefile --disable-fuse2fs --disable-lto --disable-ubsan --disable-addrsan --disable-threadsan --disable-fuzzing --disable-year2038 --disable-profile --disable-gcov --disable-hardening --disable-jbd-debug --disable-blkid-debug --disable-testio-debug --disable-elf-shlibs --enable-symlink-install --enable-relative-symlinks --enable-symlink-build
+	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --without-libarchive --disable-libuuid --disable-libblkid --disable-subset --disable-backtrace --enable-debugfs --disable-imager --enable-resizer --disable-defrag --disable-fsck --disable-e2initrd-helper --disable-tls --disable-uuidd --disable-mmp --disable-tdb --disable-bmap-stats --disable-bmap-stats-ops --disable-nls --disable-rpath --disable-largefile --disable-fuse2fs --disable-lto --disable-ubsan --disable-addrsan --disable-threadsan --disable-fuzzing --disable-year2038 --disable-profile --disable-gcov --disable-hardening --disable-jbd-debug --disable-blkid-debug --disable-testio-debug --enable-elf-shlibs --enable-symlink-install --enable-relative-symlinks --enable-symlink-build --enable-option-checking=fatal
 
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
@@ -32,14 +32,14 @@ build_package()
 			'backtrace')
 				set -- "$@" --enable-backtrace
 				;;
-			'debugfs')
-				set -- "$@" --enable-debugfs
+			'no-debugfs')
+				set -- "$@" --disable-debugfs
 				;;
 			'imager')
 				set -- "$@" --enable-imager
 				;;
-			'resizer')
-				set -- "$@" --enable-resizer
+			'no-resizer')
+				set -- "$@" --disable-resizer
 				;;
 			'defrag')
 				set -- "$@" --enable-defrag
@@ -116,8 +116,8 @@ build_package()
 			'testio-debug')
 				set -- "$@" --enable-testio-debug
 				;;
-			'elf-shlibs')
-				set -- "$@" --enable-elf-shlibs
+			'no-elf-shlibs')
+				set -- "$@" --disable-elf-shlibs
 				;;
 			'no-symlink-install')
 				set -- "$@" --disable-symlink-install

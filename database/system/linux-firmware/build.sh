@@ -29,9 +29,7 @@ build_package()
 install_package()
 {
 	cd "$TARGET" || exit 1
-	mkdir -p "$DESTDIR/usr/lib/firmware" || exit 1
-
-	if ! cp -a * "$DESTDIR/usr/lib/firmware"; then
+	if ! make DESTDIR="$DESTDIR" FIRMWAREDIR=/usr/lib/firmware install; then
 		printf "install_package: ERROR: failed to install '%s'\n" "$PACKAGE_NAME"
 		reset_logs
 		exit 1

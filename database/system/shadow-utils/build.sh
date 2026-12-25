@@ -3,7 +3,7 @@
 
 build_package()
 {	
-	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --disable-silent-rules --disable-largefile --disable-man --disable-lastlog --disable-nls --disable-rpath --without-audit --without-libpam --without-btrfs --without-selinux --without-acl --without-skey --without-tcb --without-bcrypt --without-yescrypt --without-nscd --without-sssd --without-su --without-libbsd --without-fcaps --disable-logind --enable-syslog
+	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --disable-silent-rules --disable-largefile --disable-man --disable-lastlog --disable-nls --disable-rpath --without-audit --without-libpam --without-btrfs --without-selinux --without-acl --without-skey --without-tcb --with-bcrypt --without-yescrypt --without-nscd --without-sssd --without-su --without-libbsd --without-fcaps --disable-logind --enable-syslog --enable-option-checking=fatal --disable-dependency-tracking --enable-shared --disable-static --disable-year2038
 
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
@@ -14,7 +14,16 @@ build_package()
 
 	for attribute in $KNAPP_BUILD_ATTRIBUTES; do
 		case "$attribute" in
-						'silent-rules')
+			'no-shared')
+				set -- "$@" --disable-shared
+				;;
+			'static')
+				set -- "$@" --enable-static
+				;;
+			'year2038')
+				set -- "$@" --enable-year2038
+				;;
+			'silent-rules')
 				set -- "$@" --enable-silent-rules
 				;;
 			'largefile')
@@ -53,8 +62,8 @@ build_package()
 			'tcb')
 				set -- "$@" --with-tcb
 				;;
-			'bcrypt')
-				set -- "$@" --with-bcrypt
+			'no-bcrypt')
+				set -- "$@" --without-bcrypt
 				;;
 			'yescrypt')
 				set -- "$@" --with-yescrypt

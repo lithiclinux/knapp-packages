@@ -12,4 +12,4 @@ https://mirrors.tuna.tsinghua.edu.cn/gnu/sed/sed-${VERSION}.tar.xz
 "
 
 BUILD_LOGS="/var/cache/knapp/installed/$PACKAGE_NAME"
-BUILD_ATTRIBUTES='silent-rules largefile year2038 nls rpath acl no-i18n xattr assert'
+BUILD_ATTRIBUTES='selinux libsmack silent-rules largefile year2038 nls rpath acl no-i18n xattr assert'

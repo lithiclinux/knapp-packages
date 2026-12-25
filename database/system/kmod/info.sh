@@ -10,4 +10,4 @@ https://github.com/kmod-project/kmod/archive/refs/tags/v${VERSION}.tar.gz
 "
 
 BUILD_LOGS="/var/cache/knapp/installed/$PACKAGE_NAME"
-BUILD_ATTRIBUTES='manpages docs logging debug-messages openssl zstd xz zlib build-tests no-tools'
+BUILD_ATTRIBUTES='manpages docs no-logging debug-messages openssl no-zstd xz zlib build-tests no-tools'

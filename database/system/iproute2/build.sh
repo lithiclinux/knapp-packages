@@ -3,7 +3,7 @@
 
 build_package()
 {
-	set -- --prefix "$PREFIX" --color never
+	set -- --prefix "$PREFIX" --color never --libbpf_force off
 
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
@@ -14,6 +14,9 @@ build_package()
 
 	for attribute in $KNAPP_BUILD_ATTRIBUTES; do
 		case "$attribute" in
+			'libbpf')
+				set -- "$@" --libbpf_force on
+				;;
 			'color-auto')
 				set -- "$@" --color auto
 				;;

@@ -3,7 +3,7 @@
 
 build_package()
 {
-	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --disable-all-programs
+	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --disable-all-programs --enable-option-checking=fatal --disable-dependency-tracking --enable-shared --disable-static --enable-libuuid --enable-libblkid --enable-libmount --enable-libsmartcols --enable-libfdisk --enable-fdisks --enable-mount --enable-losetup --enable-fsck --enable-swapon --enable-mkfs --enable-lsblk --enable-agetty --enable-dmesg --disable-nls --disable-rpath --disable-asciidoc --disable-poman --disable-bash-completion --disable-pylibmount
 
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
@@ -14,6 +14,12 @@ build_package()
 
 	for attribute in $KNAPP_BUILD_ATTRIBUTES; do
 		case "$attribute" in
+			'no-shared')
+				set -- "$@" --disable-shared
+				;;
+			'static')
+				set -- "$@" --enable-static
+				;;
 			'no-symvers')
 				set -- "$@" --disable-symvers
 				;;
@@ -26,17 +32,17 @@ build_package()
 			'no-assert')
 				set -- "$@" --disable-assert
 				;;
-			'no-nls')
-				set -- "$@" --disable-nls
+			'nls')
+				set -- "$@" --enable-nls
 				;;
-			'no-rpath')
-				set -- "$@" --disable-rpath
+			'rpath')
+				set -- "$@" --enable-rpath
 				;;
-			'no-asciidoc')
-				set -- "$@" --disable-asciidoc
+			'asciidoc')
+				set -- "$@" --enable-asciidoc
 				;;
-			'no-poman')
-				set -- "$@" --disable-poman
+			'poman')
+				set -- "$@" --enable-poman
 				;;
 			'no-tls')
 				set -- "$@" --disable-tls
@@ -44,8 +50,8 @@ build_package()
 			'no-widechar')
 				set -- "$@" --disable-widechar
 				;;
-			'libuuid')
-				set -- "$@" --enable-libuuid
+			'no-libuuid')
+				set -- "$@" --disable-libuuid
 				;;
 			'libuuid-force-uuidd')
 				set -- "$@" --enable-libuuid-force-uuidd
@@ -56,11 +62,11 @@ build_package()
 			'pam-lastlog2')
 				set -- "$@" --enable-pam-lastlog2
 				;;
-			'libblkid')
-				set -- "$@" --enable-libblkid
+			'no-libblkid')
+				set -- "$@" --disable-libblkid
 				;;
-			'libmount')
-				set -- "$@" --enable-libmount
+			'no-libmount')
+				set -- "$@" --disable-libmount
 				;;
 			'no-libmount-mountfd-support')
 				set -- "$@" --disable-libmount-mountfd-support
@@ -68,26 +74,26 @@ build_package()
 			'no-libmount-udev-support')
 				set -- "$@" --disable-libmount-udev-support
 				;;
-			'libsmartcols')
-				set -- "$@" --enable-libsmartcols
+			'no-libsmartcols')
+				set -- "$@" --disable-libsmartcols
 				;;
-			'libfdisk')
-				set -- "$@" --enable-libfdisk
+			'no-libfdisk')
+				set -- "$@" --disable-libfdisk
 				;;
-			'fdisks')
-				set -- "$@" --enable-fdisks
+			'no-fdisks')
+				set -- "$@" --disable-fdisks
 				;;
-			'mount')
-				set -- "$@" --enable-mount
+			'no-mount')
+				set -- "$@" --disable-mount
 				;;
-			'losetup')
-				set -- "$@" --enable-losetup
+			'no-losetup')
+				set -- "$@" --disable-losetup
 				;;
 			'zramctl')
 				set -- "$@" --enable-zramctl
 				;;
-			'fsck')
-				set -- "$@" --enable-fsck
+			'no-fsck')
+				set -- "$@" --disable-fsck
 				;;
 			'partx')
 				set -- "$@" --enable-partx
@@ -125,8 +131,8 @@ build_package()
 			'eject')
 				set -- "$@" --enable-eject
 				;;
-			'agetty')
-				set -- "$@" --enable-agetty
+			'no-agetty')
+				set -- "$@" --disable-agetty
 				;;
 			'no-plymouth_support')
 				set -- "$@" --disable-plymouth_support
@@ -152,17 +158,17 @@ build_package()
 			'no-hwclock-gplv3')
 				set -- "$@" --disable-hwclock-gplv3
 				;;
-			'mkfs')
-				set -- "$@" --enable-mkfs
+			'no-mkfs')
+				set -- "$@" --disable-mkfs
 				;;
 			'fstrim')
 				set -- "$@" --enable-fstrim
 				;;
-			'swapon')
-				set -- "$@" --enable-swapon
+			'no-swapon')
+				set -- "$@" --disable-swapon
 				;;
-			'lsblk')
-				set -- "$@" --enable-lsblk
+			'no-lsblk')
+				set -- "$@" --disable-lsblk
 				;;
 			'lscpu')
 				set -- "$@" --enable-lscpu
@@ -227,8 +233,8 @@ build_package()
 			'rfkill')
 				set -- "$@" --enable-rfkill
 				;;
-			'dmesg')
-				set -- "$@" --enable-dmesg
+			'no-dmesg')
+				set -- "$@" --disable-dmesg
 				;;
 			'exch')
 				set -- "$@" --enable-exch
@@ -332,11 +338,11 @@ build_package()
 			'copyfilerange')
 				set -- "$@" --enable-copyfilerange
 				;;
-			'no-bash-completion')
-				set -- "$@" --disable-bash-completion
+			'bash-completion')
+				set -- "$@" --enable-bash-completion
 				;;
-			'no-pylibmount')
-				set -- "$@" --disable-pylibmount
+			'pylibmount')
+				set -- "$@" --enable-pylibmount
 				;;
 			'no-pg-bell')
 				set -- "$@" --disable-pg-bell
