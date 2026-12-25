@@ -3,7 +3,7 @@
 
 build_package()
 {	
-	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --disable-silent-rules --disable-fuzzing --disable-debug --disable-optimizations --disable-asan --disable-static --disable-utempter --disable-utf8proc --disable-cgroups --disable-sixel --disable-jemalloc
+	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --disable-silent-rules --disable-fuzzing --disable-debug --disable-optimizations --disable-asan --disable-static --disable-utempter --enable-utf8proc --disable-cgroups --disable-sixel --disable-jemalloc --enable-option-checking=fatal --disable-dependency-tracking --disable-systemd
 	
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
@@ -14,6 +14,9 @@ build_package()
 
 	for attribute in $KNAPP_BUILD_ATTRIBUTES; do
 		case "$attribute" in
+			'systemd')
+				set -- "$@" --enable-systemd
+				;;
 			'silent-rules')
 				set -- "$@" --enable-silent-rules
 				;;
@@ -35,8 +38,8 @@ build_package()
 			'utempter')
 				set -- "$@" --enable-utempter
 				;;
-			'utf8proc')
-				set -- "$@" --enable-utf8proc
+			'no-utf8proc')
+				set -- "$@" --disable-utf8proc
 				;;
 			'cgroups')
 				set -- "$@" --enable-cgroups

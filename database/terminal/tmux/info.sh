@@ -11,4 +11,4 @@ https://sourceforge.net/projects/tmux.mirror/files/${VERSION}/tmux-${VERSION}.ta
 "
 
 BUILD_LOGS="/var/cache/knapp/installed/$PACKAGE_NAME"
-BUILD_ATTRIBUTES='silent-rules fuzzing debug optimizations asan static utempter utf8proc cgroups sixel jemalloc'
+BUILD_ATTRIBUTES='systemd silent-rules fuzzing debug optimizations asan static utempter no-utf8proc cgroups sixel jemalloc'

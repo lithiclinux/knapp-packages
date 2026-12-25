@@ -3,7 +3,7 @@
 
 build_package()
 {	
-	set -- --prefix="$PREFIX" --cc="$CC" --extra-cflags="$CFLAGS" --disable-af-xdp --disable-alsa --disable-attr --disable-auth-pam --disable-blkio --disable-bochs --disable-bpf --disable-brlapi --disable-bzip2 --disable-canokey --disable-cap-ng --disable-capstone --disable-cloop --disable-cocoa --disable-colo-proxy --disable-coreaudio --disable-crypto-afalg --disable-curl --disable-curses --disable-dbus-display --disable-dmg --disable-docs --disable-dsound --disable-fuse --disable-fuse-lseek --disable-gcrypt --disable-gettext --disable-gio --disable-gnutls --disable-gtk --disable-guest-agent --disable-guest-agent-msi --disable-hmp --disable-hv-balloon --disable-hvf --disable-iconv --disable-igvm --disable-jack --disable-keyring --disable-kvm --disable-l2tpv3 --disable-libcbor --disable-libdaxctl --disable-libdw --disable-libiscsi --disable-libkeyutils --disable-libnfs --disable-libpmem --disable-libssh --disable-libudev --disable-libusb --disable-libvduse --disable-linux-aio --disable-linux-io-uring --disable-lzfse --disable-lzo --disable-malloc-trim --disable-membarrier --disable-modules --disable-mpath --disable-mshv --disable-multiprocess --disable-netmap --disable-nettle --disable-nitro --disable-numa --disable-nvmm --disable-opengl --disable-oss --disable-pa --disable-parallels --disable-passt --disable-pipewire --disable-pixman --disable-plugins --disable-png --disable-pvg --disable-qatzip --disable-qcow1 --disable-qed --disable-qemu-vnc --disable-qga-vss --disable-qpl --disable-rbd --disable-rdma --disable-replication --disable-rust --disable-rutabaga-gfx --disable-sdl --disable-sdl-image --disable-seccomp --disable-selinux --disable-slirp --disable-slirp-smbd --disable-smartcard --disable-snappy --disable-sndio --disable-sparse --disable-spice --disable-spice-protocol --disable-stack-protector --disable-tcg --disable-tests --disable-tools --disable-tpm --disable-u2f --disable-uadk --disable-usb-redir --disable-valgrind --disable-vde --disable-vdi --disable-vduse-blk-export --disable-vfio-user-server --disable-vhdx --disable-vhost-crypto --disable-vhost-kernel --disable-vhost-net --disable-vhost-user --disable-vhost-user-blk-server --disable-vhost-vdpa --disable-virglrenderer --disable-virtfs --disable-vmdk --disable-vmnet --disable-vnc --disable-vnc-jpeg --disable-vnc-sasl --disable-vpc --disable-vte --disable-vvfat --disable-werror --disable-whpx --disable-xen --disable-xen-pci-passthrough --disable-xkbcommon --disable-zstd --disable-system --disable-user --disable-linux-user --disable-bsd-user --disable-pie
+	set -- --prefix="$PREFIX" --cc="$CC" --extra-cflags="$CFLAGS" --disable-af-xdp --disable-alsa --enable-attr --disable-auth-pam --disable-blkio --disable-bochs --disable-bpf --disable-brlapi --disable-bzip2 --disable-canokey --enable-cap-ng --disable-capstone --disable-cloop --disable-cocoa --disable-colo-proxy --disable-coreaudio --disable-crypto-afalg --disable-curl --disable-curses --disable-dbus-display --disable-dmg --disable-docs --disable-dsound --disable-fuse --disable-fuse-lseek --disable-gcrypt --disable-gettext --disable-gio --disable-gnutls --disable-gtk --disable-guest-agent --disable-guest-agent-msi --disable-hmp --disable-hv-balloon --disable-hvf --disable-iconv --disable-igvm --disable-jack --disable-keyring --enable-kvm --disable-l2tpv3 --disable-libcbor --disable-libdaxctl --disable-libdw --disable-libiscsi --disable-libkeyutils --disable-libnfs --disable-libpmem --disable-libssh --disable-libudev --disable-libusb --disable-libvduse --enable-linux-aio --disable-linux-io-uring --disable-lzfse --disable-lzo --disable-malloc-trim --disable-membarrier --disable-modules --disable-mpath --disable-mshv --disable-multiprocess --disable-netmap --disable-nettle --disable-nitro --disable-numa --disable-nvmm --disable-opengl --disable-oss --disable-pa --disable-parallels --disable-passt --disable-pipewire --enable-pixman --disable-plugins --disable-png --disable-pvg --disable-qatzip --disable-qcow1 --disable-qed --disable-qemu-vnc --disable-qga-vss --disable-qpl --disable-rbd --disable-rdma --disable-replication --disable-rust --disable-rutabaga-gfx --disable-sdl --disable-sdl-image --enable-seccomp --disable-selinux --enable-slirp --disable-slirp-smbd --disable-smartcard --disable-snappy --disable-sndio --disable-sparse --disable-spice --disable-spice-protocol --enable-stack-protector --enable-tcg --disable-tests --enable-tools --disable-tpm --disable-u2f --disable-uadk --disable-usb-redir --disable-valgrind --disable-vde --disable-vdi --disable-vduse-blk-export --disable-vfio-user-server --disable-vhdx --disable-vhost-crypto --enable-vhost-kernel --enable-vhost-net --enable-vhost-user --disable-vhost-user-blk-server --disable-vhost-vdpa --disable-virglrenderer --enable-virtfs --disable-vmdk --disable-vmnet --enable-vnc --disable-vnc-jpeg --disable-vnc-sasl --disable-vpc --disable-vte --disable-vvfat --disable-werror --disable-whpx --disable-xen --disable-xen-pci-passthrough --disable-xkbcommon --enable-zstd --enable-system --disable-user --disable-linux-user --disable-bsd-user --enable-pie --target-list=x86_64-softmmu
 
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
@@ -20,8 +20,8 @@ build_package()
 			'alsa')
 				set -- "$@" --enable-alsa
 				;;
-			'attr')
-				set -- "$@" --enable-attr
+			'no-attr')
+				set -- "$@" --disable-attr
 				;;
 			'auth-pam')
 				set -- "$@" --enable-auth-pam
@@ -44,8 +44,8 @@ build_package()
 			'canokey')
 				set -- "$@" --enable-canokey
 				;;
-			'cap-ng')
-				set -- "$@" --enable-cap-ng
+			'no-cap-ng')
+				set -- "$@" --disable-cap-ng
 				;;
 			'capstone')
 				set -- "$@" --enable-capstone
@@ -128,8 +128,8 @@ build_package()
 			'keyring')
 				set -- "$@" --enable-keyring
 				;;
-			'kvm')
-				set -- "$@" --enable-kvm
+			'no-kvm')
+				set -- "$@" --disable-kvm
 				;;
 			'l2tpv3')
 				set -- "$@" --enable-l2tpv3
@@ -167,8 +167,8 @@ build_package()
 			'libvduse')
 				set -- "$@" --enable-libvduse
 				;;
-			'linux-aio')
-				set -- "$@" --enable-linux-aio
+			'no-linux-aio')
+				set -- "$@" --disable-linux-aio
 				;;
 			'linux-io-uring')
 				set -- "$@" --enable-linux-io-uring
@@ -230,8 +230,8 @@ build_package()
 			'pipewire')
 				set -- "$@" --enable-pipewire
 				;;
-			'pixman')
-				set -- "$@" --enable-pixman
+			'no-pixman')
+				set -- "$@" --disable-pixman
 				;;
 			'plugins')
 				set -- "$@" --enable-plugins
@@ -281,14 +281,14 @@ build_package()
 			'sdl-image')
 				set -- "$@" --enable-sdl-image
 				;;
-			'seccomp')
-				set -- "$@" --enable-seccomp
+			'no-seccomp')
+				set -- "$@" --disable-seccomp
 				;;
 			'selinux')
 				set -- "$@" --enable-selinux
 				;;
-			'slirp')
-				set -- "$@" --enable-slirp
+			'no-slirp')
+				set -- "$@" --disable-slirp
 				;;
 			'slirp-smbd')
 				set -- "$@" --enable-slirp-smbd
@@ -311,17 +311,17 @@ build_package()
 			'spice-protocol')
 				set -- "$@" --enable-spice-protocol
 				;;
-			'stack-protector')
-				set -- "$@" --enable-stack-protector
+			'no-stack-protector')
+				set -- "$@" --disable-stack-protector
 				;;
-			'tcg')
-				set -- "$@" --enable-tcg
+			'no-tcg')
+				set -- "$@" --disable-tcg
 				;;
 			'tests')
 				set -- "$@" --enable-tests
 				;;
-			'tools')
-				set -- "$@" --enable-tools
+			'no-tools')
+				set -- "$@" --disable-tools
 				;;
 			'tpm')
 				set -- "$@" --enable-tpm
@@ -356,14 +356,14 @@ build_package()
 			'vhost-crypto')
 				set -- "$@" --enable-vhost-crypto
 				;;
-			'vhost-kernel')
-				set -- "$@" --enable-vhost-kernel
+			'no-vhost-kernel')
+				set -- "$@" --disable-vhost-kernel
 				;;
-			'vhost-net')
-				set -- "$@" --enable-vhost-net
+			'no-vhost-net')
+				set -- "$@" --disable-vhost-net
 				;;
-			'vhost-user')
-				set -- "$@" --enable-vhost-user
+			'no-vhost-user')
+				set -- "$@" --disable-vhost-user
 				;;
 			'vhost-user-blk-server')
 				set -- "$@" --enable-vhost-user-blk-server
@@ -374,8 +374,8 @@ build_package()
 			'virglrenderer')
 				set -- "$@" --enable-virglrenderer
 				;;
-			'virtfs')
-				set -- "$@" --enable-virtfs
+			'no-virtfs')
+				set -- "$@" --disable-virtfs
 				;;
 			'vmdk')
 				set -- "$@" --enable-vmdk
@@ -383,8 +383,8 @@ build_package()
 			'vmnet')
 				set -- "$@" --enable-vmnet
 				;;
-			'vnc')
-				set -- "$@" --enable-vnc
+			'no-vnc')
+				set -- "$@" --disable-vnc
 				;;
 			'vnc-jpeg')
 				set -- "$@" --enable-vnc-jpeg
@@ -416,11 +416,11 @@ build_package()
 			'xkbcommon')
 				set -- "$@" --enable-xkbcommon
 				;;
-			'zstd')
-				set -- "$@" --enable-zstd
+			'no-zstd')
+				set -- "$@" --disable-zstd
 				;;
-			'system')
-				set -- "$@" --enable-system
+			'no-system')
+				set -- "$@" --disable-system
 				;;
 			'user')
 				set -- "$@" --enable-user
@@ -431,8 +431,8 @@ build_package()
 			'bsd-user')
 				set -- "$@" --enable-bsd-user
 				;;
-			'pie')
-				set -- "$@" --enable-pie
+			'no-pie')
+				set -- "$@" --disable-pie
 				;;
 			*)
 				printf "build_package: ERROR: unrecognized attribute '%s' for '%s'\n" "$attribute" "$PACKAGE_NAME"
