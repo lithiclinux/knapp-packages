@@ -410,5 +410,35 @@
 | `--without-bash-completion` | `bash-completion` | `--with-bash-completion` |
 | `--enable-trust-module` | `no-trust-module` | `--disable-trust-module` |
 | `--without-systemd` | `systemd` | `--with-systemd` |
+| `--disable-static-libpython-for-interpreter` | `static-libpython-for-interpreter` | `--enable-static-libpython-for-interpreter` |
+| `--enable-gil` | `no-gil` | `--disable-gil` |
+| `--disable-pystats` | `pystats` | `--enable-pystats` |
+| `--disable-optimizations` | `optimizations` | `--enable-optimizations` |
+| `--disable-bolt` | `bolt` | `--enable-bolt` |
+| `--enable-safety` | `no-safety` | `--disable-safety` |
+| `--disable-slower-safety` | `slower-safety` | `--enable-slower-safety` |
+| `--disable-loadable-sqlite-extensions` | `loadable-sqlite-extensions` | `--enable-loadable-sqlite-extensions` |
+| `--enable-epoll` | `no-epoll` | `--disable-epoll` |
+| `--disable-test-modules` | `test-modules` | `--enable-test-modules` |
+| `--without-pydebug` | `pydebug` | `--with-pydebug` |
+| `--without-trace-refs` | `trace-refs` | `--with-trace-refs` |
+| `--without-assertions` | `assertions` | `--with-assertions` |
+| `--without-strict-overflow` | `strict-overflow` | `--with-strict-overflow` |
+| `--with-frame-pointers` | `no-frame-pointers` | `--without-frame-pointers` |
+| `--without-address-sanitizer` | `address-sanitizer` | `--with-address-sanitizer` |
+| `--without-memory-sanitizer` | `memory-sanitizer` | `--with-memory-sanitizer` |
+| `--without-undefined-behavior-sanitizer` | `undefined-behavior-sanitizer` | `--with-undefined-behavior-sanitizer` |
+| `--without-thread-sanitizer` | `thread-sanitizer` | `--with-thread-sanitizer` |
+| `--with-system-libmpdec` | `no-system-libmpdec` | `--without-system-libmpdec` |
+| `--with-decimal-contextvar` | `no-decimal-contextvar` | `--without-decimal-contextvar` |
+| `--with-doc-strings` | `no-doc-strings` | `--without-doc-strings` |
+| `--with-mimalloc` | `no-mimalloc` | `--without-mimalloc` |
+| `--with-pymalloc` | `no-pymalloc` | `--without-pymalloc` |
+| `--without-pymalloc-hugepages` | `pymalloc-hugepages` | `--with-pymalloc-hugepages` |
+| `--with-c-locale-coercion` | `no-c-locale-coercion` | `--without-c-locale-coercion` |
+| `--without-dtrace` | `dtrace` | `--with-dtrace` |
+| `--with-computed-gotos` | `no-computed-gotos` | `--without-computed-gotos` |
+| `--without-tail-call-interp` | `tail-call-interp` | `--with-tail-call-interp` |
+| `--without-remote-debug` | `remote-debug` | `--with-remote-debug` |
 
 P.S. Every package that uses an Autoconf-style `configure` must set `--enable-option-checking=fatal`, and `--disable-dependency-tracking` when supported (no attributes).
