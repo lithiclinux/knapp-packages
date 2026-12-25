@@ -3,7 +3,7 @@
 
 build_package()
 {	
-	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --disable-shared --disable-static-libpython-for-interpreter --disable-profiling --enable-gil --disable-pystats --disable-optimizations --disable-bolt --disable-safety --disable-slower-safety --disable-loadable-sqlite-extensions --enable-ipv6 --disable-epoll --disable-test-modules --without-pydebug --without-trace-refs --without-assertions --without-strict-overflow --with-frame-pointers --without-dsymutil --without-address-sanitizer --without-memory-sanitizer --without-undefined-behavior-sanitizer --without-thread-sanitizer --without-system-expat --with-system-libmpdec --with-decimal-contextvar --with-doc-strings --with-mimalloc --with-pymalloc --without-pymalloc-hugepages --with-c-locale-coercion --without-valgrind --without-dtrace --with-computed-gotos --without-tail-call-interp --without-remote-debug
+	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --enable-shared --enable-option-checking=fatal --disable-static-libpython-for-interpreter --disable-profiling --enable-gil --disable-pystats --disable-optimizations --disable-bolt --enable-safety --disable-slower-safety --disable-loadable-sqlite-extensions --enable-ipv6 --enable-epoll --disable-test-modules --without-pydebug --without-trace-refs --without-assertions --without-strict-overflow --with-frame-pointers --without-dsymutil --without-address-sanitizer --without-memory-sanitizer --without-undefined-behavior-sanitizer --without-thread-sanitizer --without-system-expat --with-system-libmpdec --with-decimal-contextvar --with-doc-strings --with-mimalloc --with-pymalloc --without-pymalloc-hugepages --with-c-locale-coercion --without-valgrind --without-dtrace --with-computed-gotos --without-tail-call-interp --without-remote-debug
 
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
@@ -14,8 +14,8 @@ build_package()
 
 	for attribute in $KNAPP_BUILD_ATTRIBUTES; do
 		case "$attribute" in
-			'shared')
-				set -- "$@" --enable-shared
+			'no-shared')
+				set -- "$@" --disable-shared
 				;;
 			'static-libpython-for-interpreter')
 				set -- "$@" --enable-static-libpython-for-interpreter
@@ -35,8 +35,8 @@ build_package()
 			'bolt')
 				set -- "$@" --enable-bolt
 				;;
-			'safety')
-				set -- "$@" --enable-safety
+			'no-safety')
+				set -- "$@" --disable-safety
 				;;
 			'slower-safety')
 				set -- "$@" --enable-slower-safety
@@ -47,8 +47,8 @@ build_package()
 			'no-ipv6')
 				set -- "$@" --disable-ipv6
 				;;
-			'epoll')
-				set -- "$@" --enable-epoll
+			'no-epoll')
+				set -- "$@" --disable-epoll
 				;;
 			'test-modules')
 				set -- "$@" --enable-test-modules
@@ -67,9 +67,6 @@ build_package()
 				;;
 			'no-frame-pointers')
 				set -- "$@" --without-frame-pointers
-				;;
-			'dsymutil')
-				set -- "$@" --with-dsymutil
 				;;
 			'address-sanitizer')
 				set -- "$@" --with-address-sanitizer
