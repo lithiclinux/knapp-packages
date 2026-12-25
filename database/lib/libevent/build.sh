@@ -3,8 +3,8 @@
 
 build_package()
 {	
-	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --disable-silent-rules --disable-openssl --disable-debug-mode --disable-samples --disable-verbose-debug --disable-largefile --disable-doxygen-doc --disable-doxygen-dot --disable-doxygen-man --disable-doxygen-rtf --disable-doxygen-xml --disable-doxygen-chm --disable-doxygen-chi --disable-doxygen-html --disable-doxygen-ps --disable-doxygen-pdf --disable-year2038
-	
+	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --enable-option-checking=fatal --disable-dependency-tracking --enable-shared --disable-static --without-xmlto --without-fop --without-xsltproc --without-lint --disable-lint-library --disable-strict-compilation --disable-silent-rules --enable-specs --enable-malloc0returnsnull --enable-selective-werror
+
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
 		exit 1
@@ -14,56 +14,41 @@ build_package()
 
 	for attribute in $KNAPP_BUILD_ATTRIBUTES; do
 		case "$attribute" in
+			'no-shared')
+				set -- "$@" --disable-shared
+				;;
+			'static')
+				set -- "$@" --enable-static
+				;;
+			'xmlto')
+				set -- "$@" --with-xmlto
+				;;
+			'fop')
+				set -- "$@" --with-fop
+				;;
+			'xsltproc')
+				set -- "$@" --with-xsltproc
+				;;
+			'lint')
+				set -- "$@" --with-lint
+				;;
+			'lint-library')
+				set -- "$@" --enable-lint-library
+				;;
+			'strict-compilation')
+				set -- "$@" --enable-strict-compilation
+				;;
 			'silent-rules')
 				set -- "$@" --enable-silent-rules
 				;;
-			'openssl')
-				set -- "$@" --enable-openssl
+			'no-specs')
+				set -- "$@" --disable-specs
 				;;
-			'debug-mode')
-				set -- "$@" --enable-debug-mode
+			'no-malloc0returnsnull')
+				set -- "$@" --disable-malloc0returnsnull
 				;;
-			'samples')
-				set -- "$@" --enable-samples
-				;;
-			'verbose-debug')
-				set -- "$@" --enable-verbose-debug
-				;;
-			'large-file')
-				set -- "$@" --enable-largefile
-				;;
-			'doxygen-doc')
-				set -- "$@" --enable-doxygen-doc
-				;;
-			'doxygen-dot')
-				set -- "$@" --enable-doxygen-dot
-				;;
-			'doxygen-man')
-				set -- "$@" --enable-doxygen-man
-				;;
-			'doxygen-rtf')
-				set -- "$@" --enable-doxygen-rtf
-				;;
-			'doxygen-xml')
-				set -- "$@" --enable-doxygen-xml
-				;;
-			'doxygen-chm')
-				set -- "$@" --enable-doxygen-chm
-				;;
-			'doxygen-chi')
-				set -- "$@" --enable-doxygen-chi
-				;;
-			'doxygen-html')
-				set -- "$@" --enable-doxygen-html
-				;;
-			'doxygen-ps')
-				set -- "$@" --enable-doxygen-ps
-				;;
-			'doxygen-pdf')
-				set -- "$@" --enable-doxygen-pdf
-				;;
-			'year2038')
-				set -- "$@" --enable-year2038
+			'no-selective-werror')
+				set -- "$@" --disable-selective-werror
 				;;
 			*)
 				printf "build_package: ERROR: unrecognized attribute '%s' for '%s'\n" "$attribute" "$PACKAGE_NAME"

@@ -3,7 +3,7 @@
 
 build_package()
 {	
-	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --without-x --disable-roar-default-slp --disable-wmm --disable-esd --disable-esdtest --disable-alsa --disable-alsa-mmap --disable-broken-oss --disable-arts --disable-nas --disable-pulse --disable-silent-rules
+	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --enable-option-checking=fatal --disable-dependency-tracking --enable-shared --disable-static --without-x --disable-roar-default-slp --disable-wmm --disable-esd --disable-esdtest --enable-alsa --disable-alsa-mmap --disable-broken-oss --disable-arts --disable-nas --disable-pulse --disable-silent-rules
 
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
@@ -12,10 +12,14 @@ build_package()
 
 	reset_logs
 
-	AUDIO=''
-
 	for attribute in $KNAPP_BUILD_ATTRIBUTES; do
 		case "$attribute" in
+			'no-shared')
+				set -- "$@" --disable-shared
+				;;
+			'static')
+				set -- "$@" --enable-static
+				;;
 			'x')
 				set -- "$@" --with-x
 				;;
@@ -31,8 +35,8 @@ build_package()
 			'esdtest')
 				set -- "$@" --enable-esdtest
 				;;
-			'alsa')
-				set -- "$@" --enable-alsa
+			'no-alsa')
+				set -- "$@" --disable-alsa
 				;;
 			'alsa-mmap')
 				set -- "$@" --enable-alsa-mmap
@@ -60,8 +64,6 @@ build_package()
 		esac
 		printf '%s ' "$attribute" >> "$BUILD_LOGS/build_attributes"
 	done
-
-	[ -n "$AUDIO" ] && set -- "$@" --with-audio="${AUDIO#,}"
 
 	cd "$TARGET" || exit 1
 	./configure "$@" || exit 1

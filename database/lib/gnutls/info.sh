@@ -10,4 +10,4 @@ https://www.gnupg.org/ftp/gcrypt/gnutls/v3.7/gnutls-${VERSION}.tar.xz
 "
 
 BUILD_LOGS="/var/cache/knapp/installed/$PACKAGE_NAME"
-BUILD_ATTRIBUTES='silent-rules largefile doc manpages tools cxx dyn-ncrypt heartbeat-support alpn-support srp-authentication psk-authentication anon-authentication dhe ecdhe gost cryptodev afalg ktls ocsp gtk-doc gtk-doc-html gtk-doc-pdf nls rpath libdane guile nettle-mini included-libtasn1 included-unistring idn p11-kit tpm2 tpm zlib brotli zstd bash-tests tests valgrind-tests full-test-suite sha1-support openssl-compatibility'
+BUILD_ATTRIBUTES='no-shared static silent-rules largefile doc manpages tools cxx dyn-ncrypt heartbeat-support no-alpn-support srp-authentication psk-authentication anon-authentication no-dhe no-ecdhe gost cryptodev afalg ktls no-ocsp gtk-doc gtk-doc-html gtk-doc-pdf nls rpath libdane guile nettle-mini included-libtasn1 included-unistring idn p11-kit tpm2 tpm zlib brotli zstd bash-tests tests valgrind-tests full-test-suite sha1-support openssl-compatibility'

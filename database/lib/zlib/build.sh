@@ -3,8 +3,8 @@
 
 build_package()
 {	
-	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS"
-	
+	set -- --prefix="$PREFIX"
+
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
 		exit 1
@@ -24,7 +24,7 @@ build_package()
 	done
 
 	cd "$TARGET" || exit 1
-	./configure "$@" || exit 1
+	CC="$CC" CFLAGS="$CFLAGS" ./configure "$@" || exit 1
 	make "-j$JOBS" || exit 1
 
 	date '+%Y-%m-%d %H:%M:%S' > "$BUILD_LOGS/date"

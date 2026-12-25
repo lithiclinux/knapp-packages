@@ -10,4 +10,4 @@ https://github.com/rhboot/efivar/archive/refs/tags/${VERSION}.tar.gz
 "
 
 BUILD_LOGS="/var/cache/knapp/installed/$PACKAGE_NAME"
-BUILD_ATTRIBUTES='man-docs'
+BUILD_ATTRIBUTES='manpages'

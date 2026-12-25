@@ -3,7 +3,7 @@
 
 build_package()
 {	
-	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --disable-silent-rules --disable-nls --disable-rpath --disable-env-override-paths --disable-strict --disable-doc --disable-doc-html --disable-doc-pdf --disable-coverage --without-libtasn1 --without-libffi --without-bash-completion --disable-trust-module --without-systemd
+	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --enable-option-checking=fatal --disable-dependency-tracking --enable-shared --disable-static --disable-debug --with-trust-paths=/etc/ssl/certs/cacert.pem --disable-silent-rules --disable-nls --disable-rpath --disable-env-override-paths --disable-strict --disable-doc --disable-doc-html --disable-doc-pdf --disable-coverage --with-libtasn1 --without-libffi --without-bash-completion --enable-trust-module --without-systemd
 
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
@@ -14,6 +14,15 @@ build_package()
 
 	for attribute in $KNAPP_BUILD_ATTRIBUTES; do
 		case "$attribute" in
+			'no-shared')
+				set -- "$@" --disable-shared
+				;;
+			'static')
+				set -- "$@" --enable-static
+				;;
+			'debug')
+				set -- "$@" --enable-debug
+				;;
 			'silent-rules')
 				set -- "$@" --enable-silent-rules
 				;;
@@ -41,8 +50,8 @@ build_package()
 			'coverage')
 				set -- "$@" --enable-coverage
 				;;
-			'libtasn1')
-				set -- "$@" --with-libtasn1
+			'no-libtasn1')
+				set -- "$@" --without-libtasn1
 				;;
 			'libffi')
 				set -- "$@" --with-libffi
@@ -50,8 +59,8 @@ build_package()
 			'bash-completion')
 				set -- "$@" --with-bash-completion
 				;;
-			'trust-module')
-				set -- "$@" --enable-trust-module
+			'no-trust-module')
+				set -- "$@" --disable-trust-module
 				;;
 			'systemd')
 				set -- "$@" --with-systemd

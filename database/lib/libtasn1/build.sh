@@ -3,7 +3,7 @@
 
 build_package()
 {	
-	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS -Wno-error" --disable-silent-rules --disable-largefile --disable-doc --disable-gtk-doc --disable-gtk-doc-html --disable-gtk-doc-pdf --disable-valgrind-tests
+	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS -Wno-error" --enable-option-checking=fatal --disable-dependency-tracking --enable-shared --disable-static --disable-silent-rules --disable-largefile --disable-doc --disable-gtk-doc --disable-gtk-doc-html --disable-gtk-doc-pdf --disable-valgrind-tests
 
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
@@ -14,6 +14,12 @@ build_package()
 
 	for attribute in $KNAPP_BUILD_ATTRIBUTES; do
 		case "$attribute" in
+			'no-shared')
+				set -- "$@" --disable-shared
+				;;
+			'static')
+				set -- "$@" --enable-static
+				;;
 			'silent-rules')
 				set -- "$@" --enable-silent-rules
 				;;

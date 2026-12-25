@@ -3,7 +3,7 @@
 
 build_package()
 {	
-	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --with-optimization=0 --disable-components --disable-layer1 --disable-layer2 --disable-debug --disable-xdebug --disable-nagging --disable-gapless --disable-fifo --disable-id3v2 --disable-ntom --disable-downsample --disable-feeder --disable-moreinfo --disable-messages --disable-runtime-tables --disable-new-huffman --disable-int-quality --disable-8bit --disable-32bit --disable-real --disable-equalizer --disable-yasm --disable-ieeefloat --disable-cases --disable-buffer --disable-modules --disable-largefile --disable-feature_report --disable-ipv6 --disable-network
+	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --enable-option-checking=fatal --disable-dependency-tracking --enable-shared --disable-static --disable-silent-rules --with-optimization=0 --disable-components --enable-libmpg123 --enable-layer1 --enable-layer2 --disable-debug --disable-xdebug --disable-nagging --enable-gapless --disable-fifo --enable-id3v2 --enable-ntom --enable-downsample --enable-feeder --disable-moreinfo --enable-messages --disable-runtime-tables --enable-new-huffman --enable-int-quality --enable-8bit --enable-32bit --enable-real --enable-equalizer --disable-yasm --enable-ieeefloat --enable-cases --disable-buffer --disable-modules --disable-largefile --disable-feature_report --disable-ipv6 --disable-network
 
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
@@ -16,17 +16,14 @@ build_package()
 
 	for attribute in $KNAPP_BUILD_ATTRIBUTES; do
 		case "$attribute" in
-			'optimization-1')
-				set -- "$@" --with-optimization=1
+			'no-shared')
+				set -- "$@" --disable-shared
 				;;
-			'optimization-2')
-				set -- "$@" --with-optimization=2
+			'static')
+				set -- "$@" --enable-static
 				;;
-			'optimization-3')
-				set -- "$@" --with-optimization=3
-				;;
-			'optimization-4')
-				set -- "$@" --with-optimization=4
+			'silent-rules')
+				set -- "$@" --enable-silent-rules
 				;;
 			'audio-alsa')
 				AUDIO="$AUDIO,alsa"
@@ -100,8 +97,8 @@ build_package()
 			'programs')
 				set -- "$@" --enable-programs
 				;;
-			'libmpg123')
-				set -- "$@" --enable-libmpg123
+			'no-libmpg123')
+				set -- "$@" --disable-libmpg123
 				;;
 			'libout123')
 				set -- "$@" --enable-libout123
@@ -112,11 +109,11 @@ build_package()
 			'libsyn123')
 				set -- "$@" --enable-libsyn123
 				;;
-			'layer1')
-				set -- "$@" --enable-layer1
+			'no-layer1')
+				set -- "$@" --disable-layer1
 				;;
-			'layer2')
-				set -- "$@" --enable-layer2
+			'no-layer2')
+				set -- "$@" --disable-layer2
 				;;
 			'debug')
 				set -- "$@" --enable-debug
@@ -127,59 +124,59 @@ build_package()
 			'nagging')
 				set -- "$@" --enable-nagging
 				;;
-			'gapless')
-				set -- "$@" --enable-gapless
+			'no-gapless')
+				set -- "$@" --disable-gapless
 				;;
 			'fifo')
 				set -- "$@" --enable-fifo
 				;;
-			'id3v2')
-				set -- "$@" --enable-id3v2
+			'no-id3v2')
+				set -- "$@" --disable-id3v2
 				;;
-			'ntom')
-				set -- "$@" --enable-ntom
+			'no-ntom')
+				set -- "$@" --disable-ntom
 				;;
-			'downsample')
-				set -- "$@" --enable-downsample
+			'no-downsample')
+				set -- "$@" --disable-downsample
 				;;
-			'feeder')
-				set -- "$@" --enable-feeder
+			'no-feeder')
+				set -- "$@" --disable-feeder
 				;;
 			'moreinfo')
 				set -- "$@" --enable-moreinfo
 				;;
-			'messages')
-				set -- "$@" --enable-messages
+			'no-messages')
+				set -- "$@" --disable-messages
 				;;
 			'runtime-tables')
 				set -- "$@" --enable-runtime-tables
 				;;
-			'new-huffman')
-				set -- "$@" --enable-new-huffman
+			'no-new-huffman')
+				set -- "$@" --disable-new-huffman
 				;;
-			'int-quality')
-				set -- "$@" --enable-int-quality
+			'no-int-quality')
+				set -- "$@" --disable-int-quality
 				;;
-			'8bit')
-				set -- "$@" --enable-8bit
+			'no-8bit')
+				set -- "$@" --disable-8bit
 				;;
-			'32bit')
-				set -- "$@" --enable-32bit
+			'no-32bit')
+				set -- "$@" --disable-32bit
 				;;
-			'real')
-				set -- "$@" --enable-real
+			'no-real')
+				set -- "$@" --disable-real
 				;;
-			'equalizer')
-				set -- "$@" --enable-equalizer
+			'no-equalizer')
+				set -- "$@" --disable-equalizer
 				;;
 			'yasm')
 				set -- "$@" --enable-yasm
 				;;
-			'ieeefloat')
-				set -- "$@" --enable-ieeefloat
+			'no-ieeefloat')
+				set -- "$@" --disable-ieeefloat
 				;;
-			'cases')
-				set -- "$@" --enable-cases
+			'no-cases')
+				set -- "$@" --disable-cases
 				;;
 			'buffer')
 				set -- "$@" --enable-buffer

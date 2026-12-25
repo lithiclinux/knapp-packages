@@ -3,7 +3,7 @@
 
 build_package()
 {	
-	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS -Wno-error -DFNM_EXTMATCH=0" --enable-option-checking=fatal --without-biarch --without-libarchive --with-zlib --without-bzlib --without-lzma --without-zstd --disable-stacktrace --disable-year2038 --disable-demangler --disable-textrelcheck --disable-symbol-versioning --disable-nls --disable-rpath --disable-sanitize-memory --disable-largefile --disable-debugpred --disable-gprof --disable-gcov --disable-sanitize-undefined --disable-sanitize-address --disable-helgrind --disable-valgrind --disable-silent-rules
+	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS -Wno-error -DFNM_EXTMATCH=0" --enable-option-checking=fatal --disable-dependency-tracking --disable-libdebuginfod --disable-debuginfod --without-biarch --without-libarchive --with-zlib --without-bzlib --without-lzma --with-zstd --disable-stacktrace --disable-year2038 --enable-demangler --disable-textrelcheck --disable-symbol-versioning --disable-nls --disable-rpath --disable-sanitize-memory --disable-largefile --disable-debugpred --disable-gprof --disable-gcov --disable-sanitize-undefined --disable-sanitize-address --disable-helgrind --disable-valgrind --disable-silent-rules
 
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
@@ -14,6 +14,12 @@ build_package()
 
 	for attribute in $KNAPP_BUILD_ATTRIBUTES; do
 		case "$attribute" in
+			'libdebuginfod')
+				set -- "$@" --enable-libdebuginfod
+				;;
+			'debuginfod')
+				set -- "$@" --enable-debuginfod
+				;;
 			'biarch')
 				set -- "$@" --with-biarch
 				;;
@@ -29,8 +35,8 @@ build_package()
 			'lzma')
 				set -- "$@" --with-lzma
 				;;
-			'zstd')
-				set -- "$@" --with-zstd
+			'no-zstd')
+				set -- "$@" --without-zstd
 				;;
 			'stacktrace')
 				set -- "$@" --enable-stacktrace
@@ -38,8 +44,8 @@ build_package()
 			'year2038')
 				set -- "$@" --enable-year2038
 				;;
-			'demangler')
-				set -- "$@" --enable-demangler
+			'no-demangler')
+				set -- "$@" --disable-demangler
 				;;
 			'textrelcheck')
 				set -- "$@" --enable-textrelcheck

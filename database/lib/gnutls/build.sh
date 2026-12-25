@@ -3,7 +3,7 @@
 
 build_package()
 {	
-	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --disable-silent-rules --disable-largefile --disable-doc --disable-manpages --disable-tools --disable-cxx --disable-dyn-ncrypt --disable-heartbeat-support --disable-alpn-support --disable-srp-authentication --disable-psk-authentication --disable-anon-authentication --disable-dhe --disable-ecdhe --disable-gost --disable-cryptodev --disable-afalg --disable-ktls --disable-ocsp --disable-gtk-doc --disable-gtk-doc-html --disable-gtk-doc-pdf --disable-nls --disable-rpath --disable-libdane --disable-guile --without-nettle-mini --without-included-libtasn1 --without-included-unistring --without-idn --without-p11-kit --without-tpm2 --without-tpm --without-zlib --without-brotli --without-zstd --disable-bash-tests --disable-tests --disable-valgrind-tests --disable-full-test-suite --disable-sha1-support --disable-openssl-compatibility
+	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --enable-option-checking=fatal --disable-dependency-tracking --enable-shared --disable-static --disable-silent-rules --disable-largefile --disable-doc --disable-manpages --disable-tools --disable-cxx --disable-dyn-ncrypt --disable-heartbeat-support --enable-alpn-support --disable-srp-authentication --disable-psk-authentication --disable-anon-authentication --enable-dhe --enable-ecdhe --disable-gost --disable-cryptodev --disable-afalg --disable-ktls --enable-ocsp --disable-gtk-doc --disable-gtk-doc-html --disable-gtk-doc-pdf --disable-nls --disable-rpath --disable-libdane --disable-guile --without-nettle-mini --without-included-libtasn1 --without-included-unistring --without-idn --without-p11-kit --without-tpm2 --without-tpm --without-zlib --without-brotli --without-zstd --disable-bash-tests --disable-tests --disable-valgrind-tests --disable-full-test-suite --disable-sha1-support --disable-openssl-compatibility
 
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
@@ -14,6 +14,12 @@ build_package()
 
 	for attribute in $KNAPP_BUILD_ATTRIBUTES; do
 		case "$attribute" in
+			'no-shared')
+				set -- "$@" --disable-shared
+				;;
+			'static')
+				set -- "$@" --enable-static
+				;;
 			'silent-rules')
 				set -- "$@" --enable-silent-rules
 				;;
@@ -38,8 +44,8 @@ build_package()
 			'heartbeat-support')
 				set -- "$@" --enable-heartbeat-support
 				;;
-			'alpn-support')
-				set -- "$@" --enable-alpn-support
+			'no-alpn-support')
+				set -- "$@" --disable-alpn-support
 				;;
 			'srp-authentication')
 				set -- "$@" --enable-srp-authentication
@@ -50,11 +56,11 @@ build_package()
 			'anon-authentication')
 				set -- "$@" --enable-anon-authentication
 				;;
-			'dhe')
-				set -- "$@" --enable-dhe
+			'no-dhe')
+				set -- "$@" --disable-dhe
 				;;
-			'ecdhe')
-				set -- "$@" --enable-ecdhe
+			'no-ecdhe')
+				set -- "$@" --disable-ecdhe
 				;;
 			'gost')
 				set -- "$@" --enable-gost
@@ -68,8 +74,8 @@ build_package()
 			'ktls')
 				set -- "$@" --enable-ktls
 				;;
-			'ocsp')
-				set -- "$@" --enable-ocsp
+			'no-ocsp')
+				set -- "$@" --disable-ocsp
 				;;
 			'gtk-doc')
 				set -- "$@" --enable-gtk-doc

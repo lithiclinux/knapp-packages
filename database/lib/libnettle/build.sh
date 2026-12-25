@@ -3,7 +3,7 @@
 
 build_package()
 {	
-	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS -fPIC" --disable-assembler --disable-static --enable-shared --enable-pic --disable-gcov --disable-documentation --disable-fat --disable-arm-neon --disable-x86-aesni --disable-x86-sha-ni --enable-mini-gmp --disable-ld-version-script --enable-openssl --disable-arm64-crypto --disable-x86-pclmul --disable-power-crypto-ext --disable-power-altivec --disable-power9 --disable-s390x-vf --disable-s390x-msa --disable-extra-asserts
+	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS -fPIC" --libdir="$PREFIX/lib" --enable-option-checking=fatal --disable-dependency-tracking --enable-assembler --disable-static --enable-shared --enable-pic --disable-gcov --disable-documentation --enable-fat --disable-arm-neon --disable-x86-aesni --disable-x86-sha-ni --disable-mini-gmp --enable-ld-version-script --disable-openssl --disable-arm64-crypto --disable-x86-pclmul --disable-power-crypto-ext --disable-power-altivec --disable-power9 --disable-s390x-vf --disable-s390x-msa --disable-extra-asserts
 
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
@@ -14,8 +14,8 @@ build_package()
 
 	for attribute in $KNAPP_BUILD_ATTRIBUTES; do
 		case "$attribute" in
-			'assembler')
-				set -- "$@" --enable-assembler
+			'no-assembler')
+				set -- "$@" --disable-assembler
 				;;
 			'static')
 				set -- "$@" --enable-static
@@ -26,8 +26,8 @@ build_package()
 			'documentation')
 				set -- "$@" --enable-documentation
 				;;
-			'fat')
-				set -- "$@" --enable-fat
+			'no-fat')
+				set -- "$@" --disable-fat
 				;;
 			'arm-neon')
 				set -- "$@" --enable-arm-neon
@@ -62,11 +62,11 @@ build_package()
 			'extra-asserts')
 				set -- "$@" --enable-extra-asserts
 				;;
-			'no-mini-gmp')
-				set -- "$@" --disable-mini-gmp
+			'mini-gmp')
+				set -- "$@" --enable-mini-gmp
 				;;
-			'ld-version-script')
-				set -- "$@" --enable-ld-version-script
+			'no-ld-version-script')
+				set -- "$@" --disable-ld-version-script
 				;;
 			'no-shared')
 				set -- "$@" --disable-shared
@@ -74,8 +74,8 @@ build_package()
 			'no-pic')
 				set -- "$@" --disable-pic
 				;;
-			'no-openssl')
-				set -- "$@" --disable-openssl
+			'openssl')
+				set -- "$@" --enable-openssl
 				;;
 			*)
 				printf "build_package: ERROR: unrecognized attribute '%s' for '%s'\n" "$attribute" "$PACKAGE_NAME"
