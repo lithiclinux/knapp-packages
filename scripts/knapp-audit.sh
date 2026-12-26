@@ -5,7 +5,7 @@ main()
 	root=$(pwd)
 
 	if [ "$#" -eq 0 ]; then
-		printf 'knapp-audit: USAGE: sh knapp-audit.sh lib/libx11 [others...]\n'
+		printf 'knapp-audit: USAGE: sh knapp-audit.sh lib/libx11 [others...]\n' >&2
 		exit 1
 	fi
 
@@ -16,12 +16,12 @@ main()
 
 		path="database/$package"
 		if [ ! -d "$path" ]; then
-			printf "knapp-audit: ERROR: package doesn't exists\n"
+			printf "knapp-audit: ERROR: package doesn't exist\n" >&2
 			exit 1
 		fi
 
 		if [ ! -f "$path/build.sh" ] || [ ! -f "$path/info.sh" ]; then
-			printf "knapp-audit: ERROR: 'build.sh' or 'info.sh' don't exists for '%s'\n" "$package"
+			printf "knapp-audit: ERROR: 'build.sh' or 'info.sh' don't exist for '%s'\n" "$package" >&2
 			exit 1
 		fi
 		{
@@ -42,7 +42,8 @@ main()
 		tmp_dir="$(mktemp -d)" || exit 1
 		trap 'rm -rf "$tmp_dir"' EXIT
 		cd "$tmp_dir" || exit 1
-		
+	
+		unset TARGET
 		. "$root/$path/info.sh"
 
 		sh "$root/$path/build.sh" fetch_sources > /dev/null || exit 1
@@ -71,8 +72,36 @@ main()
 				printf '%80s\n' | tr ' ' '='
 				./configure --help
 			} >> "$root/audit.log" || exit 1
+		elif [ -f 'Configure' ]; then
+			{
+				printf '%80s\n' | tr ' ' '='
+				printf 'configure:\n'
+				printf '%80s\n' | tr ' ' '='
+				./Configure --help 2>&1
+			} >> "$root/audit.log" || exit 1
+		elif [ -f 'meson_options.txt' ]; then
+			{
+				printf '%80s\n' | tr ' ' '='
+				printf 'meson options:\n'
+				printf '%80s\n' | tr ' ' '='
+				cat meson_options.txt
+			} >> "$root/audit.log" || exit 1
+		elif [ -f 'meson.options' ]; then
+			{
+				printf '%80s\n' | tr ' ' '='
+				printf 'meson options:\n'
+				printf '%80s\n' | tr ' ' '='
+				cat meson.options
+			} >> "$root/audit.log" || exit 1
+		elif [ -f 'CMakeLists.txt' ]; then
+			{
+				printf '%80s\n' | tr ' ' '='
+				printf 'cmake options:\n'
+				printf '%80s\n' | tr ' ' '='
+				cmake -S . -B build >/dev/null && cmake -LAH -N build
+			} >> "$root/audit.log" || exit 1
 		else
-			printf 'knapp-audit: ERROR: no configure found\n'
+			printf 'knapp-audit: ERROR: unknown build system\n' >&2
 		fi
 
 		cd "$root" || exit 1
