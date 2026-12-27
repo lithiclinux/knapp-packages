@@ -1,5 +1,6 @@
 . "$(dirname "$0")/info.sh"
 . /usr/lib/knapp/lib.sh
+set_package_vars
 
 build_package()
 {

@@ -1,5 +1,6 @@
 . "$(dirname "$0")/info.sh"
 . /usr/lib/knapp/lib.sh
+set_package_vars
 
 # Overwriting the lib.sh fetch_sources
 # tzdata and tzcode are two separate tarballs and both are needed (zic comes from tzcode)

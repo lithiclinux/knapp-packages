@@ -1,15 +1,12 @@
 # info.sh
 
-PACKAGE_NAME='lib/libXext'
-DESCRIPTION='libXext is the historical libX11-based catchall library for the X11 extensions without their own libraries.'
+PACKAGE_NAME='lib/libevent'
+DESCRIPTION='The libevent API provides a mechanism to execute a callback function when a specific event occurs on a file descriptor or after a timeout has been reached. Furthermore, libevent also support callbacks due to signals or regular timeouts. '
 
-TARGET='libxext'
-VERSION='1.3.7'
+VERSION='2.1.13'
 SOURCES="
-https://xorg.freedesktop.org/releases/individual/lib/libXext-${VERSION}.tar.xz
-https://mirrors.kernel.org/slackware/slackware64-current/source/x/x11/src/lib/libXext-${VERSION}.tar.xz
-https://mirror.nju.edu.cn/freebsd-ports/distfiles/xorg/lib/libXext-${VERSION}.tar.xz
+https://github.com/libevent/libevent/releases/download/release-${VERSION}-stable/libevent-${VERSION}-stable.tar.gz
+https://sourceforge.net/projects/libevent.mirror/files/release-${VERSION}-stable/libevent-${VERSION}-stable.tar.gz/download
 "
 
-BUILD_LOGS="/var/cache/knapp/installed/$PACKAGE_NAME"
-BUILD_ATTRIBUTES='no-shared static xmlto fop xsltproc lint lint-library strict-compilation silent-rules no-specs no-malloc0returnsnull no-selective-werror'
+BUILD_ATTRIBUTES='no-shared static silent-rules openssl debug-mode samples verbose-debug largefile doxygen-doc doxygen-dot doxygen-man doxygen-rtf doxygen-xml doxygen-chm doxygen-chi doxygen-html doxygen-ps doxygen-pdf year2038'

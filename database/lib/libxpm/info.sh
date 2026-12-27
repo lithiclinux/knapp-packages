@@ -3,7 +3,6 @@
 PACKAGE_NAME='lib/libXpm'
 DESCRIPTION='X PixMap (XPM) image file format library.'
 
-TARGET='libxpm'
 VERSION='3.5.20'
 SOURCES="
 https://xorg.freedesktop.org/releases/individual/lib/libXpm-${VERSION}.tar.xz
@@ -11,5 +10,4 @@ https://mirrors.kernel.org/slackware/slackware64-current/source/x/x11/src/lib/li
 https://mirror.nju.edu.cn/freebsd-ports/distfiles/xorg/lib/libXpm-${VERSION}.tar.xz
 "
 
-BUILD_LOGS="/var/cache/knapp/installed/$PACKAGE_NAME"
 BUILD_ATTRIBUTES='no-shared static silent-rules strict-compilation no-selective-werror glib open-zfile stat-zfile unit-tests'
