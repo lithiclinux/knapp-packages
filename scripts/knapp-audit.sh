@@ -43,8 +43,9 @@ main()
 		trap 'rm -rf "$tmp_dir"' EXIT
 		cd "$tmp_dir" || exit 1
 	
-		unset TARGET
+		unset PACKAGE_NAME
 		. "$root/$path/info.sh"
+		TARGET="${PACKAGE_NAME##*/}"
 
 		sh "$root/$path/build.sh" fetch_sources > /dev/null || exit 1
 		sh "$root/$path/build.sh" prepare_build > /dev/null || exit 1
