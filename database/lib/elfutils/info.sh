@@ -8,4 +8,4 @@ SOURCES="
 https://sourceware.org/elfutils/ftp/${VERSION}/elfutils-${VERSION}.tar.bz2
 "
 
-BUILD_ATTRIBUTES='libdebuginfod debuginfod biarch libarchive no-zlib bzlib lzma no-zstd stacktrace year2038 no-demangler textrelcheck symbol-versioning nls rpath sanitize-memory largefile debugpred gprof gcov sanitize-undefined sanitize-address helgrind valgrind silent-rules'
+BUILD_ATTRIBUTES='libdebuginfod debuginfod biarch libarchive no-zlib bzlib lzma no-zstd stackprof year2038 no-demangler textrelcheck symbol-versioning nls rpath sanitize-memory largefile debugpred gprof gcov sanitize-undefined sanitize-address helgrind valgrind silent-rules'

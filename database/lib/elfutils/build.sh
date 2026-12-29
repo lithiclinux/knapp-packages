@@ -4,7 +4,7 @@ set_package_vars
 
 build_package()
 {	
-	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS -Wno-error -DFNM_EXTMATCH=0" --enable-option-checking=fatal --disable-dependency-tracking --disable-libdebuginfod --disable-debuginfod --without-biarch --without-libarchive --with-zlib --without-bzlib --without-lzma --with-zstd --disable-stacktrace --disable-year2038 --enable-demangler --disable-textrelcheck --disable-symbol-versioning --disable-nls --disable-rpath --disable-sanitize-memory --disable-largefile --disable-debugpred --disable-gprof --disable-gcov --disable-sanitize-undefined --disable-sanitize-address --disable-helgrind --disable-valgrind --disable-silent-rules
+	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS -Wno-error -DFNM_EXTMATCH=0" --enable-option-checking=fatal --disable-dependency-tracking --disable-libdebuginfod --disable-debuginfod --without-biarch --without-libarchive --with-zlib --without-bzlib --without-lzma --with-zstd --disable-stackprof --disable-year2038 --enable-demangler --disable-textrelcheck --disable-symbol-versioning --disable-nls --disable-rpath --disable-sanitize-memory --disable-largefile --disable-debugpred --disable-gprof --disable-gcov --disable-sanitize-undefined --disable-sanitize-address --disable-helgrind --disable-valgrind --disable-silent-rules
 
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
@@ -39,8 +39,8 @@ build_package()
 			'no-zstd')
 				set -- "$@" --without-zstd
 				;;
-			'stacktrace')
-				set -- "$@" --enable-stacktrace
+			'stackprof')
+				set -- "$@" --enable-stackprof
 				;;
 			'year2038')
 				set -- "$@" --enable-year2038
