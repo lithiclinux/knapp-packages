@@ -4,7 +4,15 @@ set_package_vars
 
 build_package()
 {
-	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --enable-option-checking=fatal --with-shared --without-normal --without-debug --without-profile --with-cxx --with-cxx-binding --with-cxx-shared --with-progs --without-manpages --without-tests --without-ada --without-termlib --without-ticlib --without-gpm --without-pcre2 --without-pthread --without-dmalloc --disable-rpath --disable-pc-files --disable-termcap --disable-sp-funcs --disable-term-driver --disable-const --disable-ext-colors --disable-ext-mouse --disable-ext-putwin --disable-sigwinch --disable-reentrant --disable-weak-symbols --enable-widec --enable-db-install --enable-ext-funcs
+	for flag in $CXXFLAGS; do
+		case "$flag" in
+			-stdlib=*)
+				CXX="$CXX $flag"
+				;;
+		esac
+	done
+
+	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" CXX="$CXX" CXXFLAGS="$CXXFLAGS" --enable-option-checking=fatal --with-shared --without-normal --without-debug --without-profile --with-cxx --with-cxx-binding --with-cxx-shared --with-progs --without-manpages --without-tests --without-ada --without-termlib --without-ticlib --without-gpm --without-pcre2 --without-pthread --without-dmalloc --disable-rpath --disable-pc-files --disable-termcap --disable-sp-funcs --disable-term-driver --disable-const --disable-ext-colors --disable-ext-mouse --disable-ext-putwin --disable-sigwinch --disable-reentrant --disable-weak-symbols --enable-widec --enable-db-install --enable-ext-funcs
 
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
