@@ -1,0 +1,90 @@
+. "$(dirname "$0")/info.sh"
+. /usr/lib/knapp/lib.sh
+set_package_vars
+
+build_package()
+{
+	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --enable-option-checking=fatal --disable-dependency-tracking --enable-shared --disable-static --enable-pic --disable-silent-rules --disable-maintainer-mode --disable-docs --disable-debug --disable-portable-binary --disable-pax_emutramp --disable-purify-safety --enable-builddir --enable-structs --enable-raw-api --enable-exec-static-tramp --enable-multi-os-directory
+
+	if ! mkdir -p "$BUILD_LOGS"; then
+		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
+		exit 1
+	fi
+
+	reset_logs
+
+	for attribute in $KNAPP_BUILD_ATTRIBUTES; do
+		case "$attribute" in
+			'no-shared')
+				set -- "$@" --disable-shared
+				;;
+			'static')
+				set -- "$@" --enable-static
+				;;
+			'no-pic')
+				set -- "$@" --disable-pic
+				;;
+			'silent-rules')
+				set -- "$@" --enable-silent-rules
+				;;
+			'maintainer-mode')
+				set -- "$@" --enable-maintainer-mode
+				;;
+			'docs')
+				set -- "$@" --enable-docs
+				;;
+			'debug')
+				set -- "$@" --enable-debug
+				;;
+			'no-symvers')
+				set -- "$@" --disable-symvers
+				;;
+			'portable-binary')
+				set -- "$@" --enable-portable-binary
+				;;
+			'pax_emutramp')
+				set -- "$@" --enable-pax_emutramp
+				;;
+			'purify-safety')
+				set -- "$@" --enable-purify-safety
+				;;
+			'no-builddir')
+				set -- "$@" --disable-builddir
+				;;
+			'no-structs')
+				set -- "$@" --disable-structs
+				;;
+			'no-raw-api')
+				set -- "$@" --disable-raw-api
+				;;
+			'no-exec-static-tramp')
+				set -- "$@" --disable-exec-static-tramp
+				;;
+			'no-multi-os-directory')
+				set -- "$@" --disable-multi-os-directory
+				;;
+			*)
+				printf "build_package: ERROR: unrecognized attribute '%s' for '%s'\n" "$attribute" "$PACKAGE_NAME"
+				reset_logs
+				exit 1
+				;;
+		esac
+		printf '%s ' "$attribute" >> "$BUILD_LOGS/build_attributes"
+	done
+
+	cd "$TARGET" || exit 1
+	./configure "$@" || exit 1
+	make "-j$JOBS" || exit 1
+
+	date '+%Y-%m-%d %H:%M:%S' > "$BUILD_LOGS/date"
+}
+
+case "$1" in
+	'fetch_sources'|'prepare_build'|'build_package'|'install_package')
+		"$1"
+		;;
+	*)
+		printf 'build.sh: ERROR: unknown function\n'
+		exit 1
+		;;
+esac
