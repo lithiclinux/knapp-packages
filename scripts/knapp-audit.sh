@@ -101,6 +101,16 @@ main()
 				printf '%80s\n' | tr ' ' '='
 				cmake -S . -B build >/dev/null && cmake -LAH -N build
 			} >> "$root/audit.log" || exit 1
+		elif [ -f 'Makefile' ]; then
+			{
+				printf '%80s\n' | tr ' ' '='
+				printf 'Makefile:\n'
+				printf '%80s\n' | tr ' ' '='
+				cat Makefile
+				if [ -f Make.defaults ]; then
+					cat Make.defaults
+				fi
+			} >> "$root/audit.log" || exit 1
 		else
 			printf 'knapp-audit: ERROR: unknown build system\n' >&2
 		fi
