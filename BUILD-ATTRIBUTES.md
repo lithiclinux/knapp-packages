@@ -1009,6 +1009,7 @@
 | `-Ddebug-gui=false` | `debug-gui` | `-Ddebug-gui=true` |
 | `-Dinstall-tests=false` | `install-tests` | `-Dinstall-tests=true` |
 | `-Dcoverity=false` | `coverity` | `-Dcoverity=true` |
+| `--disable-coverity` | `coverity` | `--enable-coverity` |
 | `-Dinternal-event-debugging=false` | `internal-event-debugging` | `-Dinternal-event-debugging=true` |
 | `-Dautoload-plugins=false` | `autoload-plugins` | `-Dautoload-plugins=true` |
 | `-Dlua-plugins=disabled` | `lua-plugins` | `-Dlua-plugins=enabled` |
