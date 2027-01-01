@@ -5,6 +5,7 @@
 | `--enable-shared` | `no-shared` | `--disable-shared` |
 | `--disable-static` | `static` | `--enable-static` |
 | `--disable-docs` | `docs` | `--enable-docs` |
+| `-Ddocs=false` | `docs` | `-Ddocs=true` |
 | `--enable-specs` | `no-specs` | `--disable-specs` |
 | `--without-xmlto` | `xmlto` | `--with-xmlto` |
 | `--without-fop` | `fop` | `--with-fop` |
@@ -55,11 +56,14 @@
 | `--disable-aws` | `aws` | `--enable-aws` |
 | `--with-zlib` | `no-zlib` | `--without-zlib` |
 | `--with-zstd` | `no-zstd` | `--without-zstd` |
+| `--enable-zstd` | `no-zstd` | `--disable-zstd` |
+| `-Dzstd=enabled` | `no-zstd` | `-Dzstd=disabled` |
 | `--with-libpsl` | `no-libpsl` | `--without-libpsl` |
 | `--without-brotli` | `brotli` | `--with-brotli` |
 | `--without-libgsasl` | `libgsasl` | `--with-libgsasl` |
 | `--without-libssh2` | `libssh2` | `--with-libssh2` |
 | `--without-libssh` | `libssh` | `--with-libssh` |
+| `--disable-libssh` | `libssh` | `--enable-libssh` |
 | `--without-libidn2` | `libidn2` | `--with-libidn2` |
 | `--without-nghttp2` | `nghttp2` | `--with-nghttp2` |
 | `--without-ngtcp2` | `ngtcp2` | `--with-ngtcp2` |
@@ -78,6 +82,7 @@
 | `--disable-roll-simd` | `roll-simd` | `--enable-roll-simd` |
 | `--disable-locale` | `locale` | `--enable-locale` |
 | `--disable-openssl` | `openssl` | `--enable-openssl` |
+| `-Dopenssl=disabled` | `openssl` | `-Dopenssl=enabled` |
 | `--disable-md5-asm` | `md5-asm` | `--enable-md5-asm` |
 | `--disable-roll-asm` | `roll-asm` | `--enable-roll-asm` |
 | `--disable-xxhash` | `xxhash` | `--enable-xxhash` |
@@ -114,6 +119,7 @@
 | `--no-system-cppdap` | `system-cppdap` | `--system-cppdap` |
 | `--no-system-curl` | `system-curl` | `--system-curl` |
 | `--no-system-expat` | `system-expat` | `--system-expat` |
+| `--without-system-expat` | `system-expat` | `--with-system-expat` |
 | `--no-system-jsoncpp` | `system-jsoncpp` | `--system-jsoncpp` |
 | `--no-system-zlib` | `system-zlib` | `--system-zlib` |
 | `--no-system-bzip2` | `system-bzip2` | `--system-bzip2` |
@@ -140,6 +146,7 @@
 | `--disable-pdf-compression` | `pdf-compression` | `--enable-pdf-compression` |
 | `--enable-gc` | `no-gc` | `--disable-gc` |
 | `--disable-lto` | `lto` | `--enable-lto` |
+| `--without-lto` | `lto` | `--with-lto` |
 | `--disable-sanitizer` | `sanitizer` | `--enable-sanitizer` |
 | `--disable-pedantic` | `pedantic` | `--enable-pedantic` |
 | `--disable-suggestions` | `suggestions` | `--enable-suggestions` |
@@ -179,6 +186,7 @@
 | `--disable-xim` | `xim` | `--enable-xim` |
 | `--disable-fontset` | `fontset` | `--enable-fontset` |
 | `--disable-acl` | `acl` | `--enable-acl` |
+| `--without-acl` | `acl` | `--with-acl` |
 | `--enable-gpm=no` | `gpm` | `--enable-gpm=yes` |
 | `--disable-netbeans` | `netbeans` | `--enable-netbeans` |
 | `--disable-channel` | `channel` | `--enable-channel` |
@@ -186,6 +194,7 @@
 | `--disable-libsodium` | `libsodium` | `--enable-libsodium` |
 | `--disable-selinux` | `selinux` | `--enable-selinux` |
 | `--disable-smack` | `smack` | `--enable-smack` |
+| — | `smack` | `--with-smack` |
 | `ENABLE_DOCS=0` | `manpages` | `ENABLE_DOCS=1` |
 | `--disable-manpages` | `manpages` | `--enable-manpages` |
 | `--disable-libdebuginfod` | `libdebuginfod` | `--enable-libdebuginfod` |
@@ -206,6 +215,7 @@
 | `--disable-sanitize-address` | `sanitize-address` | `--enable-sanitize-address` |
 | `--disable-helgrind` | `helgrind` | `--enable-helgrind` |
 | `--disable-valgrind` | `valgrind` | `--enable-valgrind` |
+| `--without-valgrind` | `valgrind` | `--with-valgrind` |
 | `--disable-doc` | `doc` | `--enable-doc` |
 | `--disable-tools` | `tools` | `--enable-tools` |
 | `--disable-cxx` | `cxx` | `--enable-cxx` |
@@ -235,8 +245,10 @@
 | `--without-p11-kit` | `p11-kit` | `--with-p11-kit` |
 | `--without-tpm2` | `tpm2` | `--with-tpm2` |
 | `--without-tpm` | `tpm` | `--with-tpm` |
+| `--disable-tpm` | `tpm` | `--enable-tpm` |
 | `--without-zlib` | `zlib` | `--with-zlib` |
 | `no-zlib` | `zlib` | `enable-zlib` |
+| `-Dzlib=disabled` | `zlib` | `-Dzlib=enabled` |
 | `--without-zstd` | `zstd` | `--with-zstd` |
 | `no-zstd` | `zstd` | `enable-zstd` |
 | `--disable-bash-tests` | `bash-tests` | `--enable-bash-tests` |
@@ -260,6 +272,7 @@
 | `-DCAPSTONE_X86_REDUCE=OFF` | `reduce-x86-instructions` | `-DCAPSTONE_X86_REDUCE=ON` |
 | `-DENABLE_ASAN=OFF` | `asan` | `-DENABLE_ASAN=ON` |
 | `no-asan` | `asan` | `enable-asan` |
+| `--disable-asan` | `asan` | `--enable-asan` |
 | `--disable-debug-mode` | `debug-mode` | `--enable-debug-mode` |
 | `--disable-samples` | `samples` | `--enable-samples` |
 | `--disable-verbose-debug` | `verbose-debug` | `--enable-verbose-debug` |
@@ -340,6 +353,7 @@
 | `enable-apps` | `no-apps` | `no-apps` |
 | `enable-asm` | `no-asm` | `no-asm` |
 | `enable-threads` | `no-threads` | `no-threads` |
+| `-Dusethreads` | `no-threads` | `-Uusethreads` |
 | `enable-thread-pool` | `no-thread-pool` | `no-thread-pool` |
 | `enable-default-thread-pool` | `no-default-thread-pool` | `no-default-thread-pool` |
 | `enable-sock` | `no-sock` | `no-sock` |
@@ -408,8 +422,10 @@
 | `--with-libtasn1` | `no-libtasn1` | `--without-libtasn1` |
 | `--without-libffi` | `libffi` | `--with-libffi` |
 | `--without-bash-completion` | `bash-completion` | `--with-bash-completion` |
+| `--disable-bash-completion` | `bash-completion` | `--enable-bash-completion` |
 | `--enable-trust-module` | `no-trust-module` | `--disable-trust-module` |
 | `--without-systemd` | `systemd` | `--with-systemd` |
+| `--disable-systemd` | `systemd` | `--enable-systemd` |
 | `--disable-static-libpython-for-interpreter` | `static-libpython-for-interpreter` | `--enable-static-libpython-for-interpreter` |
 | `--enable-gil` | `no-gil` | `--disable-gil` |
 | `--disable-pystats` | `pystats` | `--enable-pystats` |
@@ -446,6 +462,7 @@
 | `-Dverbose_mode=false` | `verbose-mode` | `-Dverbose_mode=true` |
 | `-Dchecks=true` | `no-checks` | `-Dchecks=false` |
 | `-Dtools=true` | `no-tools` | `-Dtools=false` |
+| `--enable-tools` | `no-tools` | `--disable-tools` |
 | `-Dxml_docs=disabled` | `xml-docs` | `-Dxml_docs=enabled` |
 | `-Dducktype_docs=disabled` | `ducktype-docs` | `-Dducktype_docs=enabled` |
 | `-Ddoxygen_docs=disabled` | `doxygen-doc` | `-Ddoxygen_docs=enabled` |
@@ -604,7 +621,9 @@
 | `--without-git` | `git` | `--with-git` |
 | `--without-cvs` | `cvs` | `--with-cvs` |
 | `--without-bzip2` | `bzip2` | `--with-bzip2` |
+| `--disable-bzip2` | `bzip2` | `--enable-bzip2` |
 | `--without-xz` | `xz` | `--with-xz` |
+| `-Dxz=disabled` | `xz` | `-Dxz=enabled` |
 | `--without-libsmack` | `libsmack` | `--with-libsmack` |
 | `--disable-xattr` | `xattr` | `--enable-xattr` |
 | `--disable-libasprintf` | `libasprintf` | `--enable-libasprintf` |
@@ -714,6 +733,7 @@
 | — | `nologin` | `--enable-nologin` |
 | — | `sulogin` | `--enable-sulogin` |
 | — | `su` | `--enable-su` |
+| `--without-su` | `su` | `--with-su` |
 | — | `runuser` | `--enable-runuser` |
 | — | `ul` | `--enable-ul` |
 | — | `more` | `--enable-more` |
@@ -744,7 +764,9 @@
 | — | `no-tinfo` | `--without-tinfo` |
 | — | `no-readline` | `--without-readline` |
 | — | `utempter` | `--with-utempter` |
+| `--disable-utempter` | `utempter` | `--enable-utempter` |
 | — | `no-cap-ng` | `--without-cap-ng` |
+| `--enable-cap-ng` | `no-cap-ng` | `--disable-cap-ng` |
 | — | `no-libz` | `--without-libz` |
 | — | `no-libmagic` | `--without-libmagic` |
 | — | `no-user` | `--without-user` |
@@ -803,6 +825,7 @@
 | `--disable-small` | `small` | `--enable-small` |
 | `--disable-doxygen` | `doxygen` | `--enable-doxygen` |
 | `--with-shared` | `no-shared` | `--without-shared` |
+| `-Duseshrplib` | `no-shared` | `-Uuseshrplib` |
 | `--without-normal` | `static` | `--with-normal` |
 | `--without-debug` | `debug` | `--with-debug` |
 | `--without-profile` | `profile` | `--with-profile` |
@@ -811,6 +834,8 @@
 | `--with-cxx-shared` | `no-cxx-shared` | `--without-cxx-shared` |
 | `--with-progs` | `no-progs` | `--without-progs` |
 | `--without-manpages` | `manpages` | `--with-manpages` |
+| `-Dmanpages=false` | `manpages` | `-Dmanpages=true` |
+| `-Dman1dir=none -Dman3dir=none` | `manpages` | `-Dman1dir="$PREFIX/share/man/man1" -Dman3dir="$PREFIX/share/man/man3"` |
 | `--without-tests` | `tests` | `--with-tests` |
 | `--without-ada` | `ada` | `--with-ada` |
 | `--without-termlib` | `termlib` | `--with-termlib` |
@@ -905,6 +930,7 @@
 | — | `soname-legacy` | `--soname=legacy` |
 | `--without-doxygen` | `doxygen` | `--with-doxygen` |
 | `-Dselinux=disabled` | `selinux` | `-Dselinux=enabled` |
+| `--without-selinux` | `selinux` | `--with-selinux` |
 | `-Dlibmount=disabled` | `libmount` | `-Dlibmount=enabled` |
 | `-Dman-pages=disabled` | `man-pages` | `-Dman-pages=enabled` |
 | `-Ddtrace=disabled` | `dtrace` | `-Ddtrace=enabled` |
@@ -981,3 +1007,5 @@
 
 P.S. Every package that uses an Autoconf-style `configure` must set `--enable-option-checking=fatal`, and `--disable-dependency-tracking` when supported (no attributes).
 Exception: packages that `configure` runs sub-configures (e.g. `gettext`) must not set `--enable-option-checking=fatal`.
+
+When a build system has no flag for `docs` or `manpages`, these attributes pass no flag: the files are filtered at install time.
