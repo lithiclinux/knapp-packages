@@ -78,24 +78,6 @@ build_package()
 			'xattr')
 				set -- "$@" --enable-xattr
 				;;
-			'tlib-ncursesw')
-				set -- "$@" --with-tlib=ncursesw
-				;;
-			'tlib-ncurses')
-				set -- "$@" --with-tlib=ncurses
-				;;
-			'tlib-tinfo')
-				set -- "$@" --with-tlib=tinfo
-				;;
-			'tlib-termlib')
-				set -- "$@" --with-tlib=termlib
-				;;
-			'tlib-termcap')
-				set -- "$@" --with-tlib=termcap
-				;;
-			'tlib-curses')
-				set -- "$@" --with-tlib=curses
-				;;
 			'manpages')
 				;;
 			'docs')
@@ -110,6 +92,7 @@ build_package()
 	done
 
 	cd "$TARGET" || exit 1
+	sed -i 's|tlibs="tinfo ncurses termlib termcap curses"|tlibs="tinfo ncurses ncursesw termlib termcap curses"|g' src/auto/configure 
 	./configure "$@" || exit 1
 	make "-j$JOBS" || exit 1
 
