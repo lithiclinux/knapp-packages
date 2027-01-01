@@ -1013,6 +1013,12 @@
 | `-Dautoload-plugins=false` | `autoload-plugins` | `-Dautoload-plugins=true` |
 | `-Dlua-plugins=disabled` | `lua-plugins` | `-Dlua-plugins=enabled` |
 | `-Dzshcompletiondir=no` | `zsh-completion` | `-Dzshcompletiondir="$PREFIX/share/zsh/site-functions"` |
+| `--enable-kmod` | `no-kmod` | `--disable-kmod` |
+| `--enable-hwdb` | `no-hwdb` | `--disable-hwdb` |
+| `--enable-programs` | `no-programs` | `--disable-programs` |
+| `--disable-split-usr` | `split-usr` | `--enable-split-usr` |
+| `--disable-rule-generator` | `rule-generator` | `--enable-rule-generator` |
+| `--disable-mtd_probe` | `mtd_probe` | `--enable-mtd_probe` |
 
 P.S. Every package that uses an Autoconf-style `configure` must set `--enable-option-checking=fatal`, and `--disable-dependency-tracking` when supported (no attributes).
 Exception: packages that `configure` runs sub-configures (e.g. `gettext`) must not set `--enable-option-checking=fatal`.
