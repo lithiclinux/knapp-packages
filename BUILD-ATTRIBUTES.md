@@ -1004,6 +1004,15 @@
 | `--disable-xevie` | `xevie` | `--enable-xevie` |
 | `--disable-xprint` | `xprint` | `--enable-xprint` |
 | `--without-serverside-support` | `serverside-support` | `--with-serverside-support` |
+| `-Dlibwacom=false` | `libwacom` | `-Dlibwacom=true` |
+| `-Dmtdev=true` | `no-mtdev` | `-Dmtdev=false` |
+| `-Ddebug-gui=false` | `debug-gui` | `-Ddebug-gui=true` |
+| `-Dinstall-tests=false` | `install-tests` | `-Dinstall-tests=true` |
+| `-Dcoverity=false` | `coverity` | `-Dcoverity=true` |
+| `-Dinternal-event-debugging=false` | `internal-event-debugging` | `-Dinternal-event-debugging=true` |
+| `-Dautoload-plugins=false` | `autoload-plugins` | `-Dautoload-plugins=true` |
+| `-Dlua-plugins=disabled` | `lua-plugins` | `-Dlua-plugins=enabled` |
+| `-Dzshcompletiondir=no` | `zsh-completion` | `-Dzshcompletiondir="$PREFIX/share/zsh/site-functions"` |
 
 P.S. Every package that uses an Autoconf-style `configure` must set `--enable-option-checking=fatal`, and `--disable-dependency-tracking` when supported (no attributes).
 Exception: packages that `configure` runs sub-configures (e.g. `gettext`) must not set `--enable-option-checking=fatal`.
