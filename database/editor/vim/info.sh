@@ -10,4 +10,4 @@ https://ftp.nluug.nl/pub/vim/unix/vim-${VERSION}.tar.gz
 https://fossies.org/linux/misc/vim-${VERSION}.0000.tar.gz
 "
 
-BUILD_ATTRIBUTES='gui x wayland lua luajit cscope no-multibyte xim fontset year2038 largefile nls acl gpm netbeans channel canberra libsodium selinux smack xattr manpages docs'
+BUILD_ATTRIBUTES='gui x wayland lua luajit cscope no-multibyte xim fontset year2038 largefile nls acl gpm netbeans channel canberra libsodium selinux smack xattr tlib-ncursesw tlib-ncurses tlib-tinfo tlib-termlib tlib-termcap tlib-curses manpages docs'

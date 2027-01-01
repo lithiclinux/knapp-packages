@@ -78,6 +78,24 @@ build_package()
 			'xattr')
 				set -- "$@" --enable-xattr
 				;;
+			'tlib-ncursesw')
+				set -- "$@" --with-tlib=ncursesw
+				;;
+			'tlib-ncurses')
+				set -- "$@" --with-tlib=ncurses
+				;;
+			'tlib-tinfo')
+				set -- "$@" --with-tlib=tinfo
+				;;
+			'tlib-termlib')
+				set -- "$@" --with-tlib=termlib
+				;;
+			'tlib-termcap')
+				set -- "$@" --with-tlib=termcap
+				;;
+			'tlib-curses')
+				set -- "$@" --with-tlib=curses
+				;;
 			'manpages')
 				;;
 			'docs')
