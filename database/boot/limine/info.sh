@@ -8,4 +8,4 @@ SOURCES="
 https://github.com/Limine-Bootloader/Limine/releases/download/v${VERSION}/limine-${VERSION}.tar.xz
 "
 
-BUILD_ATTRIBUTES='all bios bios-cd bios-pxe uefi-ia32 no-uefi-x86-64 uefi-aarch64 uefi-riscv64 uefi-loongarch64 uefi-cd werror'
+BUILD_ATTRIBUTES='all bios bios-cd bios-pxe uefi-ia32 no-uefi-x86-64 uefi-aarch64 uefi-riscv64 uefi-loongarch64 uefi-cd werror manpages docs'

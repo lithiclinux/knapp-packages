@@ -4,7 +4,7 @@ set_package_vars
 
 build_package()
 {
-	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --enable-option-checking=fatal --disable-dependency-tracking --enable-shared --disable-static --disable-silent-rules --disable-maintainer-mode --with-pic --enable-pcre2-8 --disable-pcre2-16 --disable-pcre2-32 --disable-debug --disable-jit --disable-jit-sealloc --enable-pcre2grep-jit --enable-pcre2grep-callout --enable-pcre2grep-callout-fork --disable-rebuild-chartables --enable-unicode --disable-bsr-anycrlf --disable-never-backslash-C --disable-pcre2grep-libz --disable-pcre2grep-libbz2 --disable-pcre2test-libedit --disable-pcre2test-libreadline --disable-valgrind --disable-coverage --disable-Werror
+	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" CXX="$CXX" CXXFLAGS="$CXXFLAGS" --enable-option-checking=fatal --disable-dependency-tracking --enable-shared --disable-static --disable-silent-rules --disable-maintainer-mode --with-pic --enable-pcre2-8 --disable-pcre2-16 --disable-pcre2-32 --disable-debug --disable-jit --disable-jit-sealloc --enable-pcre2grep-jit --enable-pcre2grep-callout --enable-pcre2grep-callout-fork --disable-rebuild-chartables --enable-unicode --disable-bsr-anycrlf --disable-never-backslash-C --disable-pcre2grep-libz --disable-pcre2grep-libbz2 --disable-pcre2test-libedit --disable-pcre2test-libreadline --disable-valgrind --disable-coverage --disable-Werror
 
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"

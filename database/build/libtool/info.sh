@@ -10,4 +10,4 @@ https://mirrors.kernel.org/gnu/libtool/libtool-${VERSION}.tar.xz
 https://mirrors.tuna.tsinghua.edu.cn/gnu/libtool/libtool-${VERSION}.tar.xz
 "
 
-BUILD_ATTRIBUTES='silent-rules ltdl-install no-shared static'
+BUILD_ATTRIBUTES='silent-rules ltdl-install no-shared static manpages docs'

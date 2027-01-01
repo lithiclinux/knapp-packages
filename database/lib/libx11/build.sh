@@ -4,7 +4,7 @@ set_package_vars
 
 build_package()
 {	
-	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --enable-option-checking=fatal --disable-dependency-tracking --enable-shared --disable-static --without-lint --without-perl --without-launchd --without-xsltproc --without-fop --without-xmlto --disable-xlocaledir --disable-loadable-i18n --disable-local-transport --enable-ipv6 --disable-strict-compilation --disable-largefile --enable-selective-werror --disable-silent-rules --disable-year2038 --disable-lint-library --enable-malloc0returnsnull --enable-xkb --enable-xf86bigfont --enable-xcms --enable-xlocale --enable-loadable-xcursor --enable-unix-transport --enable-tcp-transport --enable-specs
+	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" CXX="$CXX" CXXFLAGS="$CXXFLAGS" --enable-option-checking=fatal --disable-dependency-tracking --enable-shared --disable-static --without-lint --without-perl --without-launchd --without-xsltproc --without-fop --without-xmlto --disable-xlocaledir --disable-loadable-i18n --disable-local-transport --enable-ipv6 --disable-strict-compilation --disable-largefile --enable-selective-werror --disable-silent-rules --disable-year2038 --disable-lint-library --enable-malloc0returnsnull --enable-xkb --enable-xf86bigfont --enable-xcms --enable-xlocale --enable-loadable-xcursor --enable-unix-transport --enable-tcp-transport --enable-specs
 
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"

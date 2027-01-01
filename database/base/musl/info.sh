@@ -10,6 +10,6 @@ https://musl.libc.org/releases/musl-${VERSION}.tar.gz
 https://git.musl-libc.org/cgit/musl/snapshot/musl-${VERSION}.tar.gz
 "
 
-# I put the mirror one first because musl server keeping going down
+# I put the mirror one first because musl server keeps going down
 
 BUILD_ATTRIBUTES='none'

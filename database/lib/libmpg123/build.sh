@@ -4,7 +4,7 @@ set_package_vars
 
 build_package()
 {	
-	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --enable-option-checking=fatal --disable-dependency-tracking --enable-shared --disable-static --disable-silent-rules --with-optimization=0 --disable-components --enable-libmpg123 --enable-layer1 --enable-layer2 --disable-debug --disable-xdebug --disable-nagging --enable-gapless --disable-fifo --enable-id3v2 --enable-ntom --enable-downsample --enable-feeder --disable-moreinfo --enable-messages --disable-runtime-tables --enable-new-huffman --enable-int-quality --enable-8bit --enable-32bit --enable-real --enable-equalizer --disable-yasm --enable-ieeefloat --enable-cases --disable-buffer --disable-modules --disable-largefile --disable-feature_report --disable-ipv6 --disable-network
+	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" CXX="$CXX" CXXFLAGS="$CXXFLAGS" --enable-option-checking=fatal --disable-dependency-tracking --enable-shared --disable-static --disable-silent-rules --with-optimization=0 --disable-components --enable-libmpg123 --enable-layer1 --enable-layer2 --disable-debug --disable-xdebug --disable-nagging --enable-gapless --disable-fifo --enable-id3v2 --enable-ntom --enable-downsample --enable-feeder --disable-moreinfo --enable-messages --disable-runtime-tables --enable-new-huffman --enable-int-quality --enable-8bit --enable-32bit --enable-real --enable-equalizer --disable-yasm --enable-ieeefloat --enable-cases --disable-buffer --disable-modules --disable-largefile --disable-feature_report --disable-ipv6 --disable-network
 
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"

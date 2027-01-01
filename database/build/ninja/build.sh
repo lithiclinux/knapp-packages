@@ -28,7 +28,7 @@ build_package()
 	done
 
 	cd "$TARGET" || exit 1
-	CXX="${CXX:-c++}" CFLAGS="$CFLAGS" ./configure.py "$@" || exit 1
+	CXX="${CXX:-c++}" CFLAGS="$CFLAGS" CXXFLAGS="$CXXFLAGS" ./configure.py "$@" || exit 1
 
 	date '+%Y-%m-%d %H:%M:%S' > "$BUILD_LOGS/date"
 }
@@ -37,12 +37,16 @@ build_package()
 
 install_package()
 {
+	: "${DESTDIR:?install_package: DESTDIR not set}"
+
 	cd "$TARGET" || exit 1
 	if ! { mkdir -p "$DESTDIR$PREFIX/bin" && install -m 755 ninja "$DESTDIR$PREFIX/bin/ninja"; }; then
 		printf "install_package: ERROR: failed to install '%s'\n" "$PACKAGE_NAME"
 		reset_logs
 		exit 1
 	fi
+
+	strip_package
 }
 
 case "$1" in

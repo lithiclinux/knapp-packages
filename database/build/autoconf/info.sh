@@ -10,4 +10,4 @@ https://mirrors.kernel.org/gnu/autoconf/autoconf-${VERSION}.tar.xz
 https://mirror4.lzu.edu.cn/gnu/autoconf/autoconf-${VERSION}.tar.xz
 "
 
-BUILD_ATTRIBUTES='silent-rules'
+BUILD_ATTRIBUTES='silent-rules manpages docs'

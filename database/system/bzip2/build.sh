@@ -4,7 +4,7 @@ set_package_vars
 
 build_package()
 {	
-	set -- CC="$CC" CFLAGS="$CFLAGS"
+	set -- CC="$CC" CFLAGS="$CFLAGS" CXX="$CXX" CXXFLAGS="$CXXFLAGS"
 	
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
@@ -15,6 +15,8 @@ build_package()
 
 	for attribute in $KNAPP_BUILD_ATTRIBUTES; do
 		case "$attribute" in
+			'manpages')
+				;;
 			*)
 				printf "build_package: ERROR: unrecognized attribute '%s' for '%s'\n" "$attribute" "$PACKAGE_NAME"
 				reset_logs
@@ -37,12 +39,20 @@ build_package()
 
 install_package()
 {
+	: "${DESTDIR:?install_package: DESTDIR not set}"
+
 	cd "$TARGET" || exit 1
 	if ! make install DESTDIR="$DESTDIR" PREFIX="$PREFIX"; then
 		printf "install_package: ERROR: failed to install '%s'\n" "$PACKAGE_NAME"
 		reset_logs
 		exit 1
 	fi
+
+	if ! grep -qw manpages "$BUILD_LOGS/build_attributes"; then
+		rm -rf "$DESTDIR$PREFIX/man" "$DESTDIR$PREFIX/share/man"
+	fi
+
+	strip_package
 }
 
 case "$1" in

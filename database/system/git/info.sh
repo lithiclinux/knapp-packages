@@ -8,4 +8,4 @@ SOURCES="
 https://www.kernel.org/pub/software/scm/git/git-${VERSION}.tar.xz
 "
 
-BUILD_ATTRIBUTES='tcltk expat libpcre2'
+BUILD_ATTRIBUTES='tcltk expat libpcre2 manpages docs'

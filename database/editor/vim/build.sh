@@ -4,7 +4,7 @@ set_package_vars
 
 build_package()
 {
-	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --enable-option-checking=fatal --enable-fail-if-missing --enable-gui=no --without-x --without-wayland --enable-luainterp=no --without-luajit --disable-cscope --enable-multibyte --disable-xim --disable-fontset --disable-year2038 --disable-largefile --disable-nls --disable-acl --enable-gpm=no --disable-netbeans --disable-channel --disable-canberra --disable-libsodium --disable-selinux --disable-smack
+	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" CXX="$CXX" CXXFLAGS="$CXXFLAGS" --enable-option-checking=fatal --enable-fail-if-missing --enable-gui=no --without-x --without-wayland --enable-luainterp=no --without-luajit --disable-cscope --enable-multibyte --disable-xim --disable-fontset --disable-year2038 --disable-largefile --disable-nls --disable-acl --disable-xattr --enable-gpm=no --disable-netbeans --disable-channel --disable-canberra --disable-libsodium --disable-selinux --disable-smack
 
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
@@ -75,6 +75,13 @@ build_package()
 			'smack')
 				set -- "$@" --enable-smack
 				;;
+			'xattr')
+				set -- "$@" --enable-xattr
+				;;
+			'manpages')
+				;;
+			'docs')
+				;;
 			*)
 				printf "build_package: ERROR: unrecognized attribute '%s' for '%s'\n" "$attribute" "$PACKAGE_NAME"
 				reset_logs
@@ -89,6 +96,29 @@ build_package()
 	make "-j$JOBS" || exit 1
 
 	date '+%Y-%m-%d %H:%M:%S' > "$BUILD_LOGS/date"
+}
+
+# Overwriting the lib.sh install_package
+
+install_package()
+{
+	: "${DESTDIR:?install_package: DESTDIR not set}"
+
+	if ! run_install; then
+		printf "install_package: ERROR: failed to install '%s'\n" "$PACKAGE_NAME"
+		reset_logs
+		exit 1
+	fi
+
+	if ! grep -qw manpages "$BUILD_LOGS/build_attributes"; then
+		rm -rf "$DESTDIR$PREFIX/share/man"
+	fi
+
+	if ! grep -qw docs "$BUILD_LOGS/build_attributes"; then
+		rm -rf "$DESTDIR$PREFIX/share/doc" "$DESTDIR$PREFIX/share/info"
+	fi
+
+	strip_package
 }
 
 case "$1" in

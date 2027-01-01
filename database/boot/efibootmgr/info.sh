@@ -8,4 +8,4 @@ SOURCES="
 https://github.com/rhboot/efibootmgr/archive/refs/tags/${VERSION}.tar.gz
 "
 
-BUILD_ATTRIBUTES='none'
+BUILD_ATTRIBUTES='manpages'

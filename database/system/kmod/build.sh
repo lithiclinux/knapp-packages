@@ -55,7 +55,7 @@ build_package()
 	done
 
 	cd "$TARGET" || exit 1
-	CC="$CC" CFLAGS="$CFLAGS" meson setup build "$@" || exit 1
+	CC="$CC" CFLAGS="$CFLAGS" CXX="$CXX" CXXFLAGS="$CXXFLAGS" meson setup build "$@" || exit 1
 	cd build || exit 1
 	ninja "-j$JOBS" || exit 1
 
@@ -66,13 +66,16 @@ build_package()
 
 install_package()
 {
+	: "${DESTDIR:?install_package: DESTDIR not set}"
+
 	cd "$TARGET/build" || exit 1
 	if ! DESTDIR="$DESTDIR" ninja install; then
 		printf "install_package: ERROR: failed to install '%s'\n" "$PACKAGE_NAME"
 		reset_logs
 		exit 1
 	fi
-	
+
+	strip_package
 }
 
 case "$1" in

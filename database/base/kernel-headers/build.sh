@@ -35,8 +35,10 @@ build_package()
 
 install_package()
 {
+	: "${DESTDIR:?install_package: DESTDIR not set}"
+
 	cd "$TARGET" || exit 1
-	if ! cp -rv usr/include $DESTDIR/usr; then
+	if ! mkdir -p "$DESTDIR$PREFIX" || ! cp -rv usr/include "$DESTDIR$PREFIX"; then
 		printf "install_package: ERROR: failed to install '%s'\n" "$PACKAGE_NAME"
 		reset_logs
 		exit 1

@@ -29,6 +29,8 @@ build_package()
 
 install_package()
 {
+	: "${DESTDIR:?install_package: DESTDIR not set}"
+
 	cd "$TARGET" || exit 1
 	if ! make DESTDIR="$DESTDIR" FIRMWAREDIR=/usr/lib/firmware install; then
 		printf "install_package: ERROR: failed to install '%s'\n" "$PACKAGE_NAME"

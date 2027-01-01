@@ -79,7 +79,7 @@ build_package()
 	done
 
 	cd "$TARGET" || exit 1
-	CC="$CC" CFLAGS="$CFLAGS" meson setup build "$@" || exit 1
+	CC="$CC" CFLAGS="$CFLAGS" CXX="$CXX" CXXFLAGS="$CXXFLAGS" meson setup build "$@" || exit 1
 	ninja -C build "-j$JOBS" || exit 1
 
 	date '+%Y-%m-%d %H:%M:%S' > "$BUILD_LOGS/date"

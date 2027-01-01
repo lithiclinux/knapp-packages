@@ -10,4 +10,4 @@ https://mirrors.kernel.org/gnu/bison/bison-${VERSION}.tar.xz
 https://mirrors.tuna.tsinghua.edu.cn/gnu/bison/bison-${VERSION}.tar.xz
 "
 
-BUILD_ATTRIBUTES='silent-rules largefile year2038 rpath yacc assert no-relocatable nls'
+BUILD_ATTRIBUTES='silent-rules largefile year2038 rpath yacc assert no-relocatable nls manpages docs'

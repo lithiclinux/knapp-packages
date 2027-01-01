@@ -9,4 +9,4 @@ https://github.com/iproute2/iproute2/archive/refs/tags/v${VERSION}.tar.gz
 https://git.kernel.org/pub/scm/network/iproute2/iproute2.git/snapshot/iproute2-${VERSION}.tar.gz
 "
 
-BUILD_ATTRIBUTES='libbpf color-auto color-always'
+BUILD_ATTRIBUTES='libbpf color-auto color-always manpages docs'

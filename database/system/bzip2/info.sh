@@ -10,4 +10,4 @@ https://mirrors.kernel.org/sourceware/bzip2/bzip2-${VERSION}.tar.gz
 https://mirrors.tuna.tsinghua.edu.cn/sourceware/bzip2/bzip2-${VERSION}.tar.gz
 "
 
-BUILD_ATTRIBUTES='none'
+BUILD_ATTRIBUTES='manpages'

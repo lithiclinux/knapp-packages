@@ -8,4 +8,4 @@ SOURCES="
 https://ftp.gnu.org/gnu/gperf/gperf-${VERSION}.tar.gz
 "
 
-BUILD_ATTRIBUTES=''
+BUILD_ATTRIBUTES='manpages docs'

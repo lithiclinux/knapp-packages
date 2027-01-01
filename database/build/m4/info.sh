@@ -10,4 +10,4 @@ https://mirrors.kernel.org/gnu/m4/m4-${VERSION}.tar.xz
 https://mirrors.tuna.tsinghua.edu.cn/gnu/m4/m4-${VERSION}.tar.xz
 "
 
-BUILD_ATTRIBUTES='dmalloc libsigsegv assert rpath changeword nls year2038 c++ largefile silent-rules'
+BUILD_ATTRIBUTES='dmalloc libsigsegv assert rpath changeword nls year2038 c++ largefile silent-rules manpages docs'

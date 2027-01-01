@@ -4,7 +4,7 @@ set_package_vars
 
 build_package()
 {
-	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --enable-option-checking=fatal --disable-dependency-tracking --enable-shared --disable-static --with-pic --disable-silent-rules --enable-selective-werror --disable-strict-compilation --disable-devel-docs --without-doxygen --enable-composite --enable-damage --enable-dbe --enable-dpms --enable-dri2 --enable-dri3 --enable-glx --enable-present --enable-randr --enable-record --enable-render --enable-resource --enable-screensaver --enable-shape --enable-shm --enable-sync --enable-xfixes --enable-xfree86-dri --enable-xinerama --enable-xinput --enable-xkb --enable-xtest --enable-xv --enable-xvmc --disable-ge --disable-xevie --disable-xprint --disable-selinux --without-serverside-support
+	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" CXX="$CXX" CXXFLAGS="$CXXFLAGS" --enable-option-checking=fatal --disable-dependency-tracking --enable-shared --disable-static --with-pic --disable-silent-rules --enable-selective-werror --disable-strict-compilation --disable-devel-docs --without-doxygen --enable-composite --enable-damage --enable-dbe --enable-dpms --enable-dri2 --enable-dri3 --enable-glx --enable-present --enable-randr --enable-record --enable-render --enable-resource --enable-screensaver --enable-shape --enable-shm --enable-sync --enable-xfixes --enable-xfree86-dri --enable-xinerama --enable-xinput --enable-xkb --enable-xtest --enable-xv --enable-xvmc --disable-ge --disable-xevie --disable-xprint --disable-selinux --without-serverside-support
 
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"

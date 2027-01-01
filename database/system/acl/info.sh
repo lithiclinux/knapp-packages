@@ -10,4 +10,4 @@ https://ftp.osuosl.org/pub/lfs/lfs-packages/13.1/acl-${VERSION}.tar.xz
 https://www.mirrorservice.org/sites/download.savannah.gnu.org/releases/acl/acl-${VERSION}.tar.xz
 "
 
-BUILD_ATTRIBUTES='no-shared largefile silent-rules debug year2038 nls static rpath'
+BUILD_ATTRIBUTES='no-shared largefile silent-rules debug year2038 nls static rpath manpages docs'

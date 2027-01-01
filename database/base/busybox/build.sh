@@ -4,7 +4,7 @@ set_package_vars
 
 build_package()
 {	
-	set -- PREFIX="$PREFIX" CC="$CC" CFLAGS="$CFLAGS"
+	set -- PREFIX="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" CXX="$CXX" CXXFLAGS="$CXXFLAGS"
 	
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
@@ -42,15 +42,14 @@ build_package()
 
 install_package()
 {
+	: "${DESTDIR:?install_package: DESTDIR not set}"
+
 	cd "$TARGET" || exit 1
-	if ! make install DESTDIR="$DESTDIR" PREFIX="$PREFIX"; then
+	if ! mkdir -p "$DESTDIR$PREFIX/bin" || ! install -m 755 busybox "$DESTDIR$PREFIX/bin/busybox"; then
 		printf "install_package: ERROR: failed to install '%s'\n" "$PACKAGE_NAME"
 		reset_logs
 		exit 1
 	fi
-	
-	mkdir -p $DESTDIR$PREFIX/bin || exit 1
-	install -m 755 busybox $DESTDIR$PREFIX/bin/busybox || exit 1
 }
 
 case "$1" in

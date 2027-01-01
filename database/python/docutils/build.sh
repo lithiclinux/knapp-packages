@@ -40,7 +40,9 @@ build_package()
 # Overwriting lib.sh install_package
 install_package()
 {
-	if ! pip3 install --root "$DESTDIR" --prefix "$PREFIX" docutils; then
+	: "${DESTDIR:?install_package: DESTDIR not set}"
+
+	if ! pip3 install --root "$DESTDIR" --prefix "$PREFIX" --ignore-installed "docutils==$VERSION"; then
 		printf "install_package: ERROR: failed to install '%s'\n" "$PACKAGE_NAME"
 		reset_logs
 		exit 1

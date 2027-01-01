@@ -8,4 +8,4 @@ SOURCES="
 https://www.nasm.us/pub/nasm/releasebuilds/${VERSION}/nasm-${VERSION}.tar.xz
 "
 
-BUILD_ATTRIBUTES='gdb debug profiling largefile panic-abort pdf-compression no-gc lto sanitizer pedantic werror suggestions year2038'
+BUILD_ATTRIBUTES='gdb debug profiling largefile panic-abort pdf-compression no-gc lto sanitizer pedantic werror suggestions year2038 manpages docs'

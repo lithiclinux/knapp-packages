@@ -8,4 +8,4 @@ SOURCES="
 https://www.python.org/ftp/python/${VERSION}/Python-${VERSION}.tar.xz
 "
 
-BUILD_ATTRIBUTES='no-shared static-libpython-for-interpreter profiling no-gil pystats optimizations bolt no-safety slower-safety loadable-sqlite-extensions no-ipv6 no-epoll test-modules pydebug trace-refs assertions strict-overflow no-frame-pointers address-sanitizer memory-sanitizer undefined-behavior-sanitizer thread-sanitizer system-expat no-system-libmpdec no-decimal-contextvar no-doc-strings no-mimalloc no-pymalloc pymalloc-hugepages no-c-locale-coercion valgrind dtrace no-computed-gotos tail-call-interp remote-debug'
+BUILD_ATTRIBUTES='no-shared static-libpython-for-interpreter profiling no-gil pystats optimizations bolt no-safety slower-safety loadable-sqlite-extensions no-ipv6 no-epoll test-modules pydebug trace-refs assertions strict-overflow no-frame-pointers address-sanitizer memory-sanitizer undefined-behavior-sanitizer thread-sanitizer system-expat no-system-libmpdec no-decimal-contextvar no-doc-strings no-mimalloc no-pymalloc pymalloc-hugepages no-c-locale-coercion valgrind dtrace no-computed-gotos tail-call-interp remote-debug lto no-readline manpages'

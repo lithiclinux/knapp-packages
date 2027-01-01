@@ -54,7 +54,7 @@ build_package()
 	cd "$TARGET" || exit 1
 	mkdir build || exit 1
 	cd build || exit 1
-	CC="$CC" CFLAGS="$CFLAGS" meson setup "$@" || exit 1
+	CC="$CC" CFLAGS="$CFLAGS" CXX="$CXX" CXXFLAGS="$CXXFLAGS" meson setup "$@" || exit 1
 	ninja "-j$JOBS" || exit 1
 	date '+%Y-%m-%d %H:%M:%S' > "$BUILD_LOGS/date"
 }
@@ -63,6 +63,8 @@ build_package()
 
 install_package()
 {
+	: "${DESTDIR:?install_package: DESTDIR not set}"
+
 	cd "$TARGET" || exit 1
 	cd build || exit 1
 	if ! DESTDIR="$DESTDIR" ninja install; then
@@ -70,6 +72,8 @@ install_package()
 		reset_logs
 		exit 1
 	fi
+
+	strip_package
 }
 
 case "$1" in

@@ -10,4 +10,4 @@ https://mirrors.kernel.org/gnu/findutils/findutils-${VERSION}.tar.xz
 https://mirrors.tuna.tsinghua.edu.cn/gnu/findutils/findutils-${VERSION}.tar.xz
 "
 
-BUILD_ATTRIBUTES='assert selinux silent-rules largefile year2038 nls rpath'
+BUILD_ATTRIBUTES='assert selinux silent-rules largefile year2038 nls rpath manpages docs'

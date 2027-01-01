@@ -8,4 +8,4 @@ SOURCES="
 https://download.samba.org/pub/rsync/src/rsync-${VERSION}.tar.gz
 "
 
-BUILD_ATTRIBUTES='rrsync included-popt included-zlib secluded-args debug profile coverage no-openat2 md2man maintainer-mode roll-simd largefile no-ipv6 locale openssl md5-asm roll-asm xxhash no-zstd lz4 idn iconv-open iconv acl-support xattr-support year2038'
+BUILD_ATTRIBUTES='rrsync included-popt included-zlib secluded-args debug profile coverage no-openat2 md2man maintainer-mode roll-simd largefile no-ipv6 locale openssl md5-asm roll-asm xxhash no-zstd lz4 idn iconv-open iconv acl-support xattr-support year2038 manpages'

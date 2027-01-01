@@ -4,7 +4,7 @@ set_package_vars
 
 build_package()
 {	
-	set -- PREFIX="$PREFIX" LIBDIR="$PREFIX/lib" CC="$CC" CFLAGS="$CFLAGS" ENABLE_DOCS=0
+	set -- PREFIX="$PREFIX" LIBDIR="$PREFIX/lib" CC="$CC" CFLAGS="$CFLAGS" CXX="$CXX" CXXFLAGS="$CXXFLAGS" ENABLE_DOCS=0
 
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
@@ -37,6 +37,7 @@ build_package()
 
 install_package()
 {
+	: "${DESTDIR:?install_package: DESTDIR not set}"
 	cd "$TARGET" || exit 1
 
 	docs=0
@@ -47,6 +48,8 @@ install_package()
 		reset_logs
 		exit 1
 	fi
+
+	strip_package
 }
 
 case "$1" in

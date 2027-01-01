@@ -25,7 +25,7 @@ build_package()
 	done
 
 	cd "$TARGET" || exit 1
-	CC="$CC" CFLAGS="$CFLAGS" ./configure "$@" || exit 1
+	CC="$CC" CFLAGS="$CFLAGS" CXX="$CXX" CXXFLAGS="$CXXFLAGS" ./configure "$@" || exit 1
 	make "-j$JOBS" || exit 1
 
 	date '+%Y-%m-%d %H:%M:%S' > "$BUILD_LOGS/date"

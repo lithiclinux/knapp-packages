@@ -10,4 +10,4 @@ https://mirrors.kernel.org/gnu/automake/automake-${VERSION}.tar.xz
 https://mirrors.tuna.tsinghua.edu.cn/gnu/automake/automake-${VERSION}.tar.xz
 "
 
-BUILD_ATTRIBUTES='silent-rules'
+BUILD_ATTRIBUTES='silent-rules manpages docs'

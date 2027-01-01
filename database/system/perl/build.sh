@@ -48,6 +48,8 @@ build_package()
 
 install_package()
 {
+	: "${DESTDIR:?install_package: DESTDIR not set}"
+
 	cd "$TARGET" || exit 1
 	target=install.perl
 	grep -qw 'manpages' "$BUILD_LOGS/build_attributes" && target=install
@@ -56,6 +58,8 @@ install_package()
 		reset_logs
 		exit 1
 	fi
+
+	strip_package
 }
 
 case "$1" in

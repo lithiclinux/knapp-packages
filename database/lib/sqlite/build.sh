@@ -4,7 +4,7 @@ set_package_vars
 
 build_package()
 {
-	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --enable-shared --disable-static --disable-debug --disable-rpath --enable-threadsafe --enable-load-extension --enable-math --enable-json --enable-carray --enable-static-shell --enable-readline --disable-memsys3 --disable-memsys5 --disable-fts3 --disable-fts4 --disable-fts5 --disable-update-limit --disable-geopoly --disable-rbu --disable-rtree --disable-session --disable-dbpage --disable-dbstat --disable-column-metadata --disable-all --disable-editline --disable-icu-collations --disable-static-cli-shell --disable-scanstatus
+	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" CXX="$CXX" CXXFLAGS="$CXXFLAGS" --enable-shared --disable-static --disable-debug --disable-rpath --enable-threadsafe --enable-load-extension --enable-math --enable-json --enable-carray --enable-static-shell --enable-readline --disable-memsys3 --disable-memsys5 --disable-fts3 --disable-fts4 --disable-fts5 --disable-update-limit --disable-geopoly --disable-rbu --disable-rtree --disable-session --disable-dbpage --disable-dbstat --disable-column-metadata --disable-all --disable-editline --disable-icu-collations --disable-static-cli-shell --disable-scanstatus
 
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"

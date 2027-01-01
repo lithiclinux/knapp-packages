@@ -10,4 +10,4 @@ https://mirrors.kernel.org/gnu/texinfo/texinfo-${VERSION}.tar.xz
 https://mirrors.tuna.tsinghua.edu.cn/gnu/texinfo/texinfo-${VERSION}.tar.xz
 "
 
-BUILD_ATTRIBUTES='silent-rules largefile rpath nls perl-xs xs-perl-libintl using-c-texi2any perl-api-texi-build year2038'
+BUILD_ATTRIBUTES='silent-rules largefile rpath nls perl-xs xs-perl-libintl using-c-texi2any perl-api-texi-build year2038 manpages docs'

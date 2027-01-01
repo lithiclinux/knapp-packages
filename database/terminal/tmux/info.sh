@@ -9,4 +9,4 @@ https://github.com/tmux/tmux/releases/download/${VERSION}/tmux-${VERSION}.tar.gz
 https://sourceforge.net/projects/tmux.mirror/files/${VERSION}/tmux-${VERSION}.tar.gz/download
 "
 
-BUILD_ATTRIBUTES='systemd silent-rules fuzzing debug optimizations asan static utempter no-utf8proc cgroups sixel jemalloc'
+BUILD_ATTRIBUTES='systemd silent-rules fuzzing debug optimizations asan static utempter no-utf8proc cgroups sixel jemalloc manpages'

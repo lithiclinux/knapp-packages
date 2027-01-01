@@ -35,6 +35,8 @@ build_package()
 
 install_package()
 {
+	: "${DESTDIR:?install_package: DESTDIR not set}"
+
 	cd "$TARGET" || exit 1
 	if ! { mkdir -p "$DESTDIR$PREFIX/bin" && install -m 755 meson.pyz "$DESTDIR$PREFIX/bin/meson"; }; then
 		printf "install_package: ERROR: failed to install '%s'\n" "$PACKAGE_NAME"

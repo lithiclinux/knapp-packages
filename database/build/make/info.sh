@@ -10,4 +10,4 @@ https://mirrors.kernel.org/gnu/make/make-${VERSION}.tar.gz
 https://mirrors.tuna.tsinghua.edu.cn/gnu/make/make-${VERSION}.tar.gz
 "
 
-BUILD_ATTRIBUTES='nls rpath case-insensitive-file-system largefile year2038 silent-rules load posix-spawn dmalloc guile no-job-server'
+BUILD_ATTRIBUTES='nls rpath case-insensitive-file-system largefile year2038 silent-rules load posix-spawn dmalloc guile no-job-server manpages docs'

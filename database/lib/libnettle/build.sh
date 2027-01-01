@@ -4,7 +4,7 @@ set_package_vars
 
 build_package()
 {	
-	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS -fPIC" --libdir="$PREFIX/lib" --enable-option-checking=fatal --disable-dependency-tracking --enable-assembler --disable-static --enable-shared --enable-pic --disable-gcov --disable-documentation --enable-fat --disable-arm-neon --disable-x86-aesni --disable-x86-sha-ni --disable-mini-gmp --enable-ld-version-script --disable-openssl --disable-arm64-crypto --disable-x86-pclmul --disable-power-crypto-ext --disable-power-altivec --disable-power9 --disable-s390x-vf --disable-s390x-msa --disable-extra-asserts
+	set -- --prefix="$PREFIX" CC="$CC" CXX="$CXX" CXXFLAGS="$CXXFLAGS" CFLAGS="$CFLAGS -fPIC" --libdir="$PREFIX/lib" --enable-option-checking=fatal --disable-dependency-tracking --enable-assembler --disable-static --enable-shared --enable-pic --disable-gcov --disable-documentation --enable-fat --disable-arm-neon --disable-x86-aesni --disable-x86-sha-ni --disable-mini-gmp --enable-ld-version-script --disable-openssl --disable-arm64-crypto --disable-x86-pclmul --disable-power-crypto-ext --disable-power-altivec --disable-power9 --disable-s390x-vf --disable-s390x-msa --disable-extra-asserts
 
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"

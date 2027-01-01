@@ -4,7 +4,7 @@ set_package_vars
 
 build_package()
 {	
-	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --enable-shared --enable-option-checking=fatal --disable-static-libpython-for-interpreter --disable-profiling --enable-gil --disable-pystats --disable-optimizations --disable-bolt --enable-safety --disable-slower-safety --disable-loadable-sqlite-extensions --enable-ipv6 --enable-epoll --disable-test-modules --without-pydebug --without-trace-refs --without-assertions --without-strict-overflow --with-frame-pointers --without-dsymutil --without-address-sanitizer --without-memory-sanitizer --without-undefined-behavior-sanitizer --without-thread-sanitizer --without-system-expat --with-system-libmpdec --with-decimal-contextvar --with-doc-strings --with-mimalloc --with-pymalloc --without-pymalloc-hugepages --with-c-locale-coercion --without-valgrind --without-dtrace --with-computed-gotos --without-tail-call-interp --without-remote-debug
+	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" CXX="$CXX" CXXFLAGS="$CXXFLAGS" --enable-shared --enable-option-checking=fatal --disable-static-libpython-for-interpreter --disable-profiling --enable-gil --disable-pystats --disable-optimizations --disable-bolt --enable-safety --disable-slower-safety --disable-loadable-sqlite-extensions --enable-ipv6 --enable-epoll --disable-test-modules --without-pydebug --without-trace-refs --without-assertions --without-strict-overflow --with-frame-pointers --without-dsymutil --without-address-sanitizer --without-memory-sanitizer --without-undefined-behavior-sanitizer --without-thread-sanitizer --without-system-expat --with-system-libmpdec --with-decimal-contextvar --with-doc-strings --with-mimalloc --with-pymalloc --without-pymalloc-hugepages --with-c-locale-coercion --without-valgrind --without-dtrace --with-computed-gotos --without-tail-call-interp --without-remote-debug --without-lto
 
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
@@ -120,6 +120,14 @@ build_package()
 			'remote-debug')
 				set -- "$@" --with-remote-debug
 				;;
+			'lto')
+				set -- "$@" --with-lto
+				;;
+			'no-readline')
+				set -- "$@" --without-readline
+				;;
+			'manpages')
+				;;
 			*)
 				printf "build_package: ERROR: unrecognized attribute '%s' for '%s'\n" "$attribute" "$PACKAGE_NAME"
 				reset_logs
@@ -134,6 +142,25 @@ build_package()
 	make "-j$JOBS" || exit 1
 
 	date '+%Y-%m-%d %H:%M:%S' > "$BUILD_LOGS/date"
+}
+
+# Overwriting the lib.sh install_package
+
+install_package()
+{
+	: "${DESTDIR:?install_package: DESTDIR not set}"
+
+	if ! run_install; then
+		printf "install_package: ERROR: failed to install '%s'\n" "$PACKAGE_NAME"
+		reset_logs
+		exit 1
+	fi
+
+	if ! grep -qw manpages "$BUILD_LOGS/build_attributes"; then
+		rm -rf "$DESTDIR$PREFIX/share/man"
+	fi
+
+	strip_package
 }
 
 case "$1" in

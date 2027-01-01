@@ -4,7 +4,7 @@ set_package_vars
 
 build_package()
 {	
-	set -- -DCMAKE_INSTALL_PREFIX="$PREFIX" -DCMAKE_INSTALL_LIBDIR=lib -DCAPSTONE_BUILD_SHARED_LIBS=ON -DCAPSTONE_BUILD_STATIC_LIBS=OFF -DCAPSTONE_DEBUG=OFF -DCMAKE_BUILD_TYPE=Release -DCAPSTONE_SH_SUPPORT=OFF -DCAPSTONE_X86_REDUCE=OFF -DCAPSTONE_X86_SUPPORT=ON -DENABLE_ASAN=OFF
+	set -- -DCMAKE_C_COMPILER="$CC" -DCMAKE_C_FLAGS="$CFLAGS" -DCMAKE_CXX_COMPILER="$CXX" -DCMAKE_CXX_FLAGS="$CXXFLAGS" -DCMAKE_INSTALL_PREFIX="$PREFIX" -DCMAKE_INSTALL_LIBDIR=lib -DCAPSTONE_BUILD_SHARED_LIBS=ON -DCAPSTONE_BUILD_STATIC_LIBS=OFF -DCAPSTONE_DEBUG=OFF -DCMAKE_BUILD_TYPE=Release -DCAPSTONE_SH_SUPPORT=OFF -DCAPSTONE_X86_REDUCE=OFF -DCAPSTONE_X86_SUPPORT=ON -DENABLE_ASAN=OFF
 
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
@@ -49,17 +49,6 @@ build_package()
 	date '+%Y-%m-%d %H:%M:%S' > "$BUILD_LOGS/date"
 }
 
-# Overwriting lib.sh install_package
-
-install_package()
-{
-	cd "$TARGET" || exit 1
-	if ! DESTDIR="$DESTDIR" cmake --install build --prefix "$PREFIX"; then
-		printf "install_package: ERROR: failed to install '%s'\n" "$PACKAGE_NAME"
-		reset_logs
-		exit 1
-	fi
-}
 
 case "$1" in
 	'fetch_sources'|'prepare_build'|'build_package'|'install_package')

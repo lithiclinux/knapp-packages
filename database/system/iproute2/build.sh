@@ -24,6 +24,10 @@ build_package()
 			'color-always')
 				set -- "$@" --color always
 				;;
+			'manpages')
+				;;
+			'docs')
+				;;
 			*)
 				printf "build_package: ERROR: unrecognized attribute '%s' for '%s'\n" "$attribute" "$PACKAGE_NAME"
 				reset_logs
@@ -34,10 +38,33 @@ build_package()
 	done
 
 	cd "$TARGET" || exit 1
-	CC="$CC" CFLAGS="$CFLAGS" ./configure "$@" || exit 1
+	CC="$CC" CFLAGS="$CFLAGS" CXX="$CXX" CXXFLAGS="$CXXFLAGS" ./configure "$@" || exit 1
 	make "-j$JOBS" || exit 1
 
 	date '+%Y-%m-%d %H:%M:%S' > "$BUILD_LOGS/date"
+}
+
+# Overwriting the lib.sh install_package
+
+install_package()
+{
+	: "${DESTDIR:?install_package: DESTDIR not set}"
+
+	if ! run_install; then
+		printf "install_package: ERROR: failed to install '%s'\n" "$PACKAGE_NAME"
+		reset_logs
+		exit 1
+	fi
+
+	if ! grep -qw manpages "$BUILD_LOGS/build_attributes"; then
+		rm -rf "$DESTDIR$PREFIX/share/man"
+	fi
+
+	if ! grep -qw docs "$BUILD_LOGS/build_attributes"; then
+		rm -rf "$DESTDIR$PREFIX/share/doc" "$DESTDIR$PREFIX/share/info"
+	fi
+
+	strip_package
 }
 
 case "$1" in

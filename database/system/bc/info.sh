@@ -11,4 +11,4 @@ https://mirrors.tuna.tsinghua.edu.cn/gnu/bc/bc-${VERSION}.tar.gz
 
 # Unfortunately gnu server is down, so i'll only put two links
 
-BUILD_ATTRIBUTES='none'
+BUILD_ATTRIBUTES='silent-rules manpages docs'

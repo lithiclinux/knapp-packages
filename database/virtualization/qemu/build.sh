@@ -4,7 +4,7 @@ set_package_vars
 
 build_package()
 {	
-	set -- --prefix="$PREFIX" --cc="$CC" --extra-cflags="$CFLAGS" --disable-af-xdp --disable-alsa --enable-attr --disable-auth-pam --disable-blkio --disable-bochs --disable-bpf --disable-brlapi --disable-bzip2 --disable-canokey --enable-cap-ng --disable-capstone --disable-cloop --disable-cocoa --disable-colo-proxy --disable-coreaudio --disable-crypto-afalg --disable-curl --disable-curses --disable-dbus-display --disable-dmg --disable-docs --disable-dsound --disable-fuse --disable-fuse-lseek --disable-gcrypt --disable-gettext --disable-gio --disable-gnutls --disable-gtk --disable-guest-agent --disable-guest-agent-msi --disable-hmp --disable-hv-balloon --disable-hvf --disable-iconv --disable-igvm --disable-jack --disable-keyring --enable-kvm --disable-l2tpv3 --disable-libcbor --disable-libdaxctl --disable-libdw --disable-libiscsi --disable-libkeyutils --disable-libnfs --disable-libpmem --disable-libssh --disable-libudev --disable-libusb --disable-libvduse --enable-linux-aio --disable-linux-io-uring --disable-lzfse --disable-lzo --disable-malloc-trim --disable-membarrier --disable-modules --disable-mpath --disable-mshv --disable-multiprocess --disable-netmap --disable-nettle --disable-nitro --disable-numa --disable-nvmm --disable-opengl --disable-oss --disable-pa --disable-parallels --disable-passt --disable-pipewire --enable-pixman --disable-plugins --disable-png --disable-pvg --disable-qatzip --disable-qcow1 --disable-qed --disable-qemu-vnc --disable-qga-vss --disable-qpl --disable-rbd --disable-rdma --disable-replication --disable-rust --disable-rutabaga-gfx --disable-sdl --disable-sdl-image --enable-seccomp --disable-selinux --enable-slirp --disable-slirp-smbd --disable-smartcard --disable-snappy --disable-sndio --disable-sparse --disable-spice --disable-spice-protocol --enable-stack-protector --enable-tcg --disable-tests --enable-tools --disable-tpm --disable-u2f --disable-uadk --disable-usb-redir --disable-valgrind --disable-vde --disable-vdi --disable-vduse-blk-export --disable-vfio-user-server --disable-vhdx --disable-vhost-crypto --enable-vhost-kernel --enable-vhost-net --enable-vhost-user --disable-vhost-user-blk-server --disable-vhost-vdpa --disable-virglrenderer --enable-virtfs --disable-vmdk --disable-vmnet --enable-vnc --disable-vnc-jpeg --disable-vnc-sasl --disable-vpc --disable-vte --disable-vvfat --disable-werror --disable-whpx --disable-xen --disable-xen-pci-passthrough --disable-xkbcommon --enable-zstd --enable-system --disable-user --disable-linux-user --disable-bsd-user --enable-pie --target-list=x86_64-softmmu
+	set -- --prefix="$PREFIX" --cc="$CC" --extra-cflags="$CFLAGS" --cxx="$CXX" --extra-cxxflags="$CXXFLAGS" --disable-af-xdp --disable-alsa --enable-attr --disable-auth-pam --disable-blkio --disable-bochs --disable-bpf --disable-brlapi --disable-bzip2 --disable-canokey --enable-cap-ng --disable-capstone --disable-cloop --disable-cocoa --disable-colo-proxy --disable-coreaudio --disable-crypto-afalg --disable-curl --disable-curses --disable-dbus-display --disable-dmg --disable-docs --disable-dsound --disable-fuse --disable-fuse-lseek --disable-gcrypt --disable-gettext --disable-gio --disable-gnutls --disable-gtk --disable-guest-agent --disable-guest-agent-msi --disable-hmp --disable-hv-balloon --disable-hvf --disable-iconv --disable-igvm --disable-jack --disable-keyring --enable-kvm --disable-l2tpv3 --disable-libcbor --disable-libdaxctl --disable-libdw --disable-libiscsi --disable-libkeyutils --disable-libnfs --disable-libpmem --disable-libssh --disable-libudev --disable-libusb --disable-libvduse --enable-linux-aio --disable-linux-io-uring --disable-lzfse --disable-lzo --disable-malloc-trim --disable-membarrier --disable-modules --disable-mpath --disable-mshv --disable-multiprocess --disable-netmap --disable-nettle --disable-nitro --disable-numa --disable-nvmm --disable-opengl --disable-oss --disable-pa --disable-parallels --disable-passt --disable-pipewire --enable-pixman --disable-plugins --disable-png --disable-pvg --disable-qatzip --disable-qcow1 --disable-qed --disable-qemu-vnc --disable-qga-vss --disable-qpl --disable-rbd --disable-rdma --disable-replication --disable-rust --disable-rutabaga-gfx --disable-sdl --disable-sdl-image --enable-seccomp --disable-selinux --enable-slirp --disable-slirp-smbd --disable-smartcard --disable-snappy --disable-sndio --disable-sparse --disable-spice --disable-spice-protocol --enable-stack-protector --enable-tcg --disable-tests --enable-tools --disable-tpm --disable-u2f --disable-uadk --disable-usb-redir --disable-valgrind --disable-vde --disable-vdi --disable-vduse-blk-export --disable-vfio-user-server --disable-vhdx --disable-vhost-crypto --enable-vhost-kernel --enable-vhost-net --enable-vhost-user --disable-vhost-user-blk-server --disable-vhost-vdpa --disable-virglrenderer --enable-virtfs --disable-vmdk --disable-vmnet --enable-vnc --disable-vnc-jpeg --disable-vnc-sasl --disable-vpc --disable-vte --disable-vvfat --disable-werror --disable-whpx --disable-xen --disable-xen-pci-passthrough --disable-xkbcommon --enable-zstd --enable-system --disable-user --disable-linux-user --disable-bsd-user --enable-pie --target-list=x86_64-softmmu
 
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
@@ -449,6 +449,21 @@ build_package()
 	make "-j$JOBS" || exit 1
 
 	date '+%Y-%m-%d %H:%M:%S' > "$BUILD_LOGS/date"
+}
+
+# Overwriting the lib.sh install_package
+
+install_package()
+{
+	: "${DESTDIR:?install_package: DESTDIR not set}"
+
+	if ! DESTDIR="$DESTDIR" make -C "$TARGET" install; then
+		printf "install_package: ERROR: failed to install '%s'\n" "$PACKAGE_NAME"
+		reset_logs
+		exit 1
+	fi
+
+	strip_package
 }
 
 case "$1" in

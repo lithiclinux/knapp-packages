@@ -8,4 +8,4 @@ SOURCES="
 https://salsa.debian.org/consolation-team/consolation/-/archive/consolation-${VERSION}/consolation-consolation-${VERSION}.tar.gz
 "
 
-BUILD_ATTRIBUTES='silent-rules'
+BUILD_ATTRIBUTES='silent-rules manpages docs'

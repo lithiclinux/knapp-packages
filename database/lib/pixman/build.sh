@@ -82,26 +82,12 @@ build_package()
 	done
 
 	cd "$TARGET" || exit 1
-	CC="$CC" CFLAGS="$CFLAGS" meson setup build "$@" || exit 1
+	CC="$CC" CFLAGS="$CFLAGS" CXX="$CXX" CXXFLAGS="$CXXFLAGS" meson setup build "$@" || exit 1
 	ninja -C build "-j$JOBS" || exit 1
 
 	date '+%Y-%m-%d %H:%M:%S' > "$BUILD_LOGS/date"
 }
 
-# Overwriting the lib.sh install_package
-
-install_package()
-{
-	cd "$TARGET" || exit 1
-	cd build || exit 1
-	if ! DESTDIR="$DESTDIR" meson install --no-rebuild; then
-		printf "install_package: ERROR: failed to install '%s'\n" "$PACKAGE_NAME"
-		reset_logs
-		exit 1
-	fi
-
-	strip_package
-}
 
 case "$1" in
 	'fetch_sources'|'prepare_build'|'build_package'|'install_package')

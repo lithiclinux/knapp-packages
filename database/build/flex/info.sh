@@ -8,4 +8,4 @@ SOURCES="
 https://github.com/westes/flex/releases/download/v${VERSION}/flex-${VERSION}.tar.gz
 "
 
-BUILD_ATTRIBUTES='libfl rpath nls silent-rules'
+BUILD_ATTRIBUTES='libfl rpath nls silent-rules no-shared static manpages docs'

@@ -4,7 +4,7 @@ set_package_vars
 
 build_package()
 {
-	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --enable-option-checking=fatal --without-rrsync --without-included-popt --without-included-zlib --without-secluded-args --disable-debug --disable-profile --disable-coverage --enable-openat2 --disable-md2man --disable-maintainer-mode --disable-roll-simd --disable-largefile --enable-ipv6 --disable-locale --disable-openssl --disable-md5-asm --disable-roll-asm --disable-xxhash --enable-zstd --disable-lz4 --disable-idn --disable-iconv-open --disable-iconv --disable-acl-support --disable-xattr-support --disable-year2038
+	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" CXX="$CXX" CXXFLAGS="$CXXFLAGS" --enable-option-checking=fatal --without-rrsync --without-included-popt --without-included-zlib --without-secluded-args --disable-debug --disable-profile --disable-coverage --enable-openat2 --disable-md2man --disable-maintainer-mode --disable-roll-simd --disable-largefile --enable-ipv6 --disable-locale --disable-openssl --disable-md5-asm --disable-roll-asm --disable-xxhash --enable-zstd --disable-lz4 --disable-idn --disable-iconv-open --disable-iconv --disable-acl-support --disable-xattr-support --disable-year2038
 
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
@@ -93,6 +93,8 @@ build_package()
 			'year2038')
 				set -- "$@" --enable-year2038
 				;;
+			'manpages')
+				;;
 			*)
 				printf "build_package: ERROR: unrecognized attribute '%s' for '%s'\n" "$attribute" "$PACKAGE_NAME"
 				reset_logs
@@ -113,6 +115,25 @@ build_package()
 	make "-j$JOBS" || exit 1
 
 	date '+%Y-%m-%d %H:%M:%S' > "$BUILD_LOGS/date"
+}
+
+# Overwriting the lib.sh install_package
+
+install_package()
+{
+	: "${DESTDIR:?install_package: DESTDIR not set}"
+
+	if ! run_install; then
+		printf "install_package: ERROR: failed to install '%s'\n" "$PACKAGE_NAME"
+		reset_logs
+		exit 1
+	fi
+
+	if ! grep -qw manpages "$BUILD_LOGS/build_attributes"; then
+		rm -rf "$DESTDIR$PREFIX/share/man"
+	fi
+
+	strip_package
 }
 
 case "$1" in

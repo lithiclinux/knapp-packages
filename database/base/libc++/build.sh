@@ -4,8 +4,8 @@ set_package_vars
 
 build_package()
 {	
-	set -- PREFIX="$PREFIX" CC="$CC" CFLAGS="$CFLAGS"
-	
+	set -- -DCMAKE_C_COMPILER="$CC" -DCMAKE_C_FLAGS="$CFLAGS" -DCMAKE_CXX_COMPILER="$CXX" -DCMAKE_CXX_FLAGS="$CXXFLAGS"
+
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
 		exit 1
@@ -27,8 +27,9 @@ build_package()
 	cd "$TARGET" || exit 1
 
 	cmake -S runtimes -B build -G Ninja \
+		"$@" \
 		-DCMAKE_BUILD_TYPE=Release \
-		-DCMAKE_INSTALL_PREFIX=$PREFIX \
+		-DCMAKE_INSTALL_PREFIX="$PREFIX" \
 		-DLLVM_ENABLE_RUNTIMES="libcxx;libcxxabi;libunwind;compiler-rt" \
 		-DLLVM_USE_LINKER=lld \
 		-DCOMPILER_RT_BUILD_SANITIZERS=OFF \
@@ -52,13 +53,17 @@ build_package()
 
 install_package()
 {
+	: "${DESTDIR:?install_package: DESTDIR not set}"
+
 	cd "$TARGET/build" || exit 1
 	
-	if ! DESTDIR=$DESTDIR ninja install-cxx install-cxxabi install-unwind install-compiler-rt; then
+	if ! DESTDIR="$DESTDIR" ninja install-cxx install-cxxabi install-unwind install-compiler-rt; then
 		printf "install_package: ERROR: failed to install '%s'\n" "$PACKAGE_NAME"
 		reset_logs
 		exit 1
-	fi	
+	fi
+
+	strip_package
 }
 
 case "$1" in

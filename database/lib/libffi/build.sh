@@ -4,7 +4,7 @@ set_package_vars
 
 build_package()
 {
-	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --enable-option-checking=fatal --disable-dependency-tracking --enable-shared --disable-static --enable-pic --disable-silent-rules --disable-maintainer-mode --disable-docs --disable-debug --disable-portable-binary --disable-pax_emutramp --disable-purify-safety --enable-builddir --enable-structs --enable-raw-api --enable-exec-static-tramp --enable-multi-os-directory
+	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" CXX="$CXX" CXXFLAGS="$CXXFLAGS" --enable-option-checking=fatal --disable-dependency-tracking --enable-shared --disable-static --enable-pic --disable-silent-rules --disable-maintainer-mode --disable-docs --disable-debug --disable-portable-binary --disable-pax_emutramp --disable-purify-safety --enable-builddir --enable-structs --enable-raw-api --enable-exec-static-tramp --enable-multi-os-directory
 
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"

@@ -9,4 +9,4 @@ https://download.savannah.gnu.org/releases/attr/attr-${VERSION}.tar.gz
 https://download-mirror.savannah.gnu.org/releases/attr/attr-${VERSION}.tar.xz
 "
 
-BUILD_ATTRIBUTES='no-shared static largefile silent-rules debug year2038 nls rpath'
+BUILD_ATTRIBUTES='no-shared static largefile silent-rules debug year2038 nls rpath manpages docs'

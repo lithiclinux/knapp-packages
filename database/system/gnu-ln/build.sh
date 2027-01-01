@@ -5,7 +5,7 @@ set_package_vars
 
 build_package()
 {
-	set -- FORCE_UNSAFE_CONFIGURE=1 PREFIX="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --without-libgmp --disable-systemd --without-selinux --without-libsmack --disable-year2038 --disable-nls --disable-libcap --disable-xattr --disable-rpath --disable-assert --disable-acl --disable-largefile --disable-silent-rules --enable-option-checking=fatal --disable-dependency-tracking
+	set -- FORCE_UNSAFE_CONFIGURE=1 --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" CXX="$CXX" CXXFLAGS="$CXXFLAGS" --without-libgmp --disable-systemd --without-selinux --without-libsmack --disable-year2038 --disable-nls --disable-libcap --disable-xattr --disable-rpath --disable-assert --disable-acl --disable-largefile --disable-silent-rules --enable-option-checking=fatal --disable-dependency-tracking
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
 		exit 1
@@ -74,6 +74,8 @@ build_package()
 
 install_package()
 {
+	: "${DESTDIR:?install_package: DESTDIR not set}"
+
 	cd "$TARGET" || exit 1
 	mkdir -p "$DESTDIR$PREFIX/bin" || exit 1
 	if ! install -m 755 src/ln "$DESTDIR$PREFIX/bin/ln"; then
@@ -81,6 +83,8 @@ install_package()
 		reset_logs
 		exit 1
 	fi
+
+	strip_package
 }
 
 case "$1" in

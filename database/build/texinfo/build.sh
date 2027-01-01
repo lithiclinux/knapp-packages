@@ -4,7 +4,7 @@ set_package_vars
 
 build_package()
 {
-	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" --disable-dependency-tracking --disable-silent-rules --disable-largefile --disable-rpath --disable-nls --disable-perl-xs --disable-xs-perl-libintl --disable-using-c-texi2any --disable-perl-api-texi-build --disable-year2038
+	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" CXX="$CXX" CXXFLAGS="$CXXFLAGS" --disable-dependency-tracking --disable-silent-rules --disable-largefile --disable-rpath --disable-nls --disable-perl-xs --disable-xs-perl-libintl --disable-using-c-texi2any --disable-perl-api-texi-build --disable-year2038
 
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
@@ -42,6 +42,10 @@ build_package()
 			'year2038')
 				set -- "$@" --enable-year2038
 				;;
+			'manpages')
+				;;
+			'docs')
+				;;
 			*)
 				printf "build_package: ERROR: unrecognized attribute '%s' for '%s'\n" "$attribute" "$PACKAGE_NAME"
 				reset_logs
@@ -56,6 +60,29 @@ build_package()
 	make "-j$JOBS" || exit 1
 
 	date '+%Y-%m-%d %H:%M:%S' > "$BUILD_LOGS/date"
+}
+
+# Overwriting the lib.sh install_package
+
+install_package()
+{
+	: "${DESTDIR:?install_package: DESTDIR not set}"
+
+	if ! run_install; then
+		printf "install_package: ERROR: failed to install '%s'\n" "$PACKAGE_NAME"
+		reset_logs
+		exit 1
+	fi
+
+	if ! grep -qw manpages "$BUILD_LOGS/build_attributes"; then
+		rm -rf "$DESTDIR$PREFIX/share/man"
+	fi
+
+	if ! grep -qw docs "$BUILD_LOGS/build_attributes"; then
+		rm -rf "$DESTDIR$PREFIX/share/doc" "$DESTDIR$PREFIX/share/info"
+	fi
+
+	strip_package
 }
 
 case "$1" in
