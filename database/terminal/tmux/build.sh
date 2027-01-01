@@ -63,6 +63,7 @@ build_package()
 	done
 
 	cd "$TARGET" || exit 1
+	sed -i '/LIBS="$LIBS -lncurses"/d' configure
 	./configure "$@" || exit 1
 	make "-j$JOBS" || exit 1
 
