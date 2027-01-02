@@ -1,0 +1,5 @@
+lib/zlib        if zlib
+lib/readline    if readline
+lib/icu         if icu
+python/python3  if python
+system/pkgconf  build-only

@@ -1,0 +1,16 @@
+lib/openssl
+system/ca-certificates  runtime-only
+lib/zlib                unless no-zlib
+lib/zstd                unless no-zstd
+lib/libpsl              unless no-libpsl
+lib/brotli              if brotli
+lib/libgsasl            if libgsasl
+lib/libssh2             if libssh2
+lib/libssh              if libssh
+lib/libidn2             if libidn2
+lib/nghttp2             if nghttp2
+lib/ngtcp2              if ngtcp2
+lib/nghttp3             if nghttp3
+lib/quiche              if quiche
+lib/libuv               if libuv
+lib/openldap            if ldap,ldaps

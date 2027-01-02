@@ -1,0 +1,12 @@
+lib/libffi
+lib/pcre2
+lib/zlib
+build/meson                build-only
+build/ninja                build-only
+system/pkgconf             build-only
+python/python3             build-only
+python/packaging
+system/util-linux          if libmount
+lib/elfutils               if libelf
+lib/libselinux             if selinux
+lib/gobject-introspection  if introspection

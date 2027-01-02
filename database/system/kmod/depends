@@ -1,0 +1,8 @@
+build/meson      build-only
+build/ninja      build-only
+system/pkgconf   build-only
+lib/zstd         unless no-zstd
+system/xz-utils  if xz
+lib/zlib         if zlib
+lib/openssl      if openssl
+build/scdoc      build-only if manpages

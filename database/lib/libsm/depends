@@ -1,0 +1,5 @@
+lib/libice
+lib/xorgproto
+lib/xtrans
+system/util-linux  if libuuid
+system/pkgconf     build-only

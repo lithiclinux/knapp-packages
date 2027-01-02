@@ -1,0 +1,3 @@
+lib/efivar
+lib/popt
+system/pkgconf  build-only

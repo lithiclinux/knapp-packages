@@ -1,0 +1,4 @@
+lib/ncurses
+system/pkgconf  build-only
+lib/libmagic    if libmagic
+system/gettext  if nls

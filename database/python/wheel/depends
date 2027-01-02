@@ -1,0 +1,3 @@
+python/python3
+python/flit-core  build-only
+python/packaging  runtime-only

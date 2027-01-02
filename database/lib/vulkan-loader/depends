@@ -1,0 +1,8 @@
+build/cmake         build-only
+build/ninja         build-only
+python/python3      build-only
+lib/vulkan-headers
+lib/wayland         unless no-wayland
+lib/libxcb          unless no-xcb
+lib/libx11          if xlib
+lib/libxrandr       if xrandr

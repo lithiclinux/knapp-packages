@@ -1,0 +1,2 @@
+build/nasm     build-only
+system/mtools  if uefi-cd,all

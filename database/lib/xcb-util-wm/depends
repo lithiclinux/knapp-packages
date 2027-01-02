@@ -1,0 +1,3 @@
+lib/libxcb
+system/pkgconf  build-only
+build/m4        build-only

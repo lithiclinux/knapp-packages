@@ -1,0 +1,23 @@
+build/meson              build-only
+build/ninja              build-only
+system/pkgconf           build-only
+lib/wayland
+lib/wayland-protocols
+lib/libdrm
+lib/pixman
+lib/libxkbcommon
+lib/eudev
+lib/hwdata               unless no-drm
+lib/libdisplay-info      unless no-drm
+lib/libinput             unless no-libinput
+lib/seatd                unless no-session
+lib/mesa                 unless no-gbm
+lib/vulkan-loader        if vulkan
+lib/vulkan-headers       if vulkan
+lib/glslang              if vulkan
+lib/libliftoff           if libliftoff
+lib/libxcb               if x11,xwayland
+lib/xcb-util-renderutil  if x11,xwayland
+lib/xcb-util-wm          if xwayland
+lib/xcb-util-errors      if xcb-errors
+lib/xwayland             runtime-only if xwayland

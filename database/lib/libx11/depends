@@ -1,0 +1,4 @@
+lib/libxcb
+lib/xorgproto
+lib/xtrans
+system/pkgconf  build-only

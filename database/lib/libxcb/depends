@@ -1,0 +1,6 @@
+lib/xcb-proto
+lib/libxau
+lib/libxdmcp
+lib/libpthread-stubs
+python/python3        build-only
+system/pkgconf        build-only

@@ -1,0 +1,4 @@
+system/pkgconf     build-only
+system/util-linux  unless bundled-libuuid
+lib/libarchive     if libarchive
+system/util-linux  if fuse2fs

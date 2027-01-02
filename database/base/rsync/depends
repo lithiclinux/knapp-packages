@@ -1,0 +1,9 @@
+lib/popt     unless included-popt
+lib/zlib     unless included-zlib
+system/acl   if acl-support
+system/attr  if xattr-support
+lib/openssl  if openssl
+lib/xxhash   if xxhash
+lib/zstd     unless no-zstd
+lib/lz4      if lz4
+lib/libidn2  if idn

@@ -1,0 +1,2 @@
+lib/guile    if guile
+lib/dmalloc  if dmalloc

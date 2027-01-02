@@ -1,0 +1,7 @@
+build/autoconf  build-only
+build/automake  build-only
+build/libtool   build-only
+system/pkgconf  build-only
+lib/libinput
+lib/libevdev
+lib/eudev

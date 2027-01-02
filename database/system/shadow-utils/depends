@@ -1,0 +1,8 @@
+system/attr
+system/acl      if acl
+lib/linux-pam   if libpam
+lib/libcap      if fcaps
+lib/libbsd      if libbsd
+lib/libxcrypt   if yescrypt
+lib/audit       if audit
+lib/libselinux  if selinux

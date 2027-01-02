@@ -1,0 +1,4 @@
+lib/xorgproto
+lib/zlib
+lib/font-util
+system/pkgconf  build-only

@@ -1,0 +1,12 @@
+lib/zlib             unless no-zlib
+lib/zstd             unless no-zstd
+system/bzip2         if bzlib
+system/xz-utils      if lzma
+lib/libarchive       if libarchive
+lib/argp-standalone
+lib/musl-fts
+lib/musl-obstack
+build/m4             build-only
+build/flex           build-only
+build/bison          build-only
+system/pkgconf       build-only

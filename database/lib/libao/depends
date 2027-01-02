@@ -1,0 +1,4 @@
+lib/alsa-lib    unless no-alsa
+lib/libx11      if x
+lib/libpulse    if pulse
+system/pkgconf  build-only

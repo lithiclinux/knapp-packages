@@ -1,0 +1,3 @@
+lib/libx11
+lib/xorgproto
+system/pkgconf  build-only

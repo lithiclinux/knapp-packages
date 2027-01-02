@@ -1,0 +1,7 @@
+lib/xorgproto
+lib/xtrans
+lib/libfontenc
+lib/zlib
+lib/freetype    unless no-freetype
+system/bzip2    if bzip2
+system/pkgconf  build-only

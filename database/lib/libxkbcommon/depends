@@ -1,0 +1,9 @@
+build/meson            build-only
+build/ninja            build-only
+system/pkgconf         build-only
+build/bison            build-only
+lib/libxcb             unless no-x11
+lib/libxml2            unless no-xkbregistry
+lib/wayland            unless no-wayland
+lib/wayland-protocols  unless no-wayland
+lib/xkeyboard-config   runtime-only

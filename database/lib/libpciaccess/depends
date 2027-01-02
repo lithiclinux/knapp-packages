@@ -1,0 +1,4 @@
+build/meson     build-only
+build/ninja     build-only
+system/pkgconf  build-only
+lib/zlib        unless no-zlib

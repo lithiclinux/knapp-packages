@@ -1,0 +1,13 @@
+base/curl        if system-curl
+lib/expat        if system-expat
+lib/jsoncpp      if system-jsoncpp
+lib/zlib         if system-zlib
+system/bzip2     if system-bzip2
+system/xz-utils  if system-liblzma
+lib/nghttp2      if system-nghttp2
+lib/zstd         if system-zstd
+lib/libarchive   if system-libarchive
+lib/librhash     if system-librhash
+lib/libuv        if system-libuv
+lib/cppdap       if system-cppdap
+python/sphinx    build-only if sphinx-man,sphinx-html,sphinx-info

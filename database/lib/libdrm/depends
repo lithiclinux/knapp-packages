@@ -1,0 +1,8 @@
+build/meson       build-only
+build/ninja       build-only
+system/pkgconf    build-only
+python/python3    build-only
+lib/libpciaccess  unless no-intel
+lib/eudev         unless no-udev
+lib/cairo         if cairo-tests
+lib/valgrind      if valgrind

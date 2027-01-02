@@ -1,0 +1,17 @@
+lib/ncurses
+system/pkgconf         build-only if gui
+lib/gtk                if gui
+lib/libx11             if x
+lib/libxt              if x
+lib/wayland            if wayland
+lib/wayland-protocols  build-only if wayland
+lib/lua                if lua
+lib/luajit             if luajit
+system/cscope          runtime-only if cscope
+system/gettext         if nls
+system/acl             if acl
+system/attr            if xattr
+lib/gpm                if gpm
+lib/libcanberra        if canberra
+lib/libsodium          if libsodium
+lib/libselinux         if selinux

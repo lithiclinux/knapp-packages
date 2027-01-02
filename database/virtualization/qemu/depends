@@ -1,0 +1,37 @@
+build/meson         build-only
+build/ninja         build-only
+system/pkgconf      build-only
+python/python3      build-only
+build/flex          build-only
+build/bison         build-only
+lib/glib
+lib/zlib
+lib/pixman          unless no-pixman
+lib/libslirp        unless no-slirp
+lib/libseccomp      unless no-seccomp
+lib/libcap-ng       unless no-cap-ng
+system/attr         unless no-attr
+lib/zstd            unless no-zstd
+lib/libaio          unless no-linux-aio
+lib/alsa-lib        if alsa
+base/curl           if curl
+lib/ncurses         if curses
+system/bzip2        if bzip2
+lib/libcapstone     if capstone
+lib/gnutls          if gnutls
+lib/libnettle       if nettle
+lib/libgcrypt       if gcrypt
+lib/libssh          if libssh
+lib/eudev           if libudev
+lib/libusb          if libusb
+lib/liburing        if linux-io-uring
+lib/mesa            if opengl
+lib/libpng          if png
+lib/sdl             if sdl
+lib/gtk             if gtk
+lib/virglrenderer   if virglrenderer
+lib/spice           if spice
+lib/spice-protocol  if spice-protocol
+lib/libxkbcommon    if xkbcommon
+lib/pipewire        if pipewire
+lib/libpulse        if pa

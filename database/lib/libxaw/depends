@@ -1,0 +1,7 @@
+lib/libx11
+lib/libxext
+lib/xorgproto
+system/pkgconf  build-only
+lib/libxt
+lib/libxmu
+lib/libxpm

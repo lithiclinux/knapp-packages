@@ -1,0 +1,11 @@
+lib/zlib
+lib/openssl
+lib/libffi
+lib/sqlite
+lib/ncurses
+system/bzip2
+system/xz-utils
+lib/readline     unless no-readline
+lib/libmpdec     unless no-system-libmpdec
+lib/expat        if system-expat
+system/pkgconf   build-only

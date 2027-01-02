@@ -1,0 +1,5 @@
+lib/libtasn1            unless no-libtasn1
+lib/libffi              if libffi
+lib/systemd             if systemd
+system/ca-certificates  runtime-only
+system/pkgconf          build-only

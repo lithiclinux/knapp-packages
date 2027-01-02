@@ -1,0 +1,6 @@
+lib/libx11
+lib/libsm
+lib/libice
+lib/xorgproto
+lib/glib        if glib
+system/pkgconf  build-only

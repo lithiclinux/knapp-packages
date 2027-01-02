@@ -1,0 +1,6 @@
+build/meson     build-only
+build/ninja     build-only
+system/pkgconf  build-only
+lib/libffi      unless no-libraries
+lib/expat       unless no-scanner
+lib/libxml2     if dtd-validation

@@ -1,0 +1,3 @@
+lib/readline  unless no-readline
+lib/libedit   if editline
+lib/icu       if icu,icu-collations

@@ -1,0 +1,8 @@
+build/meson     build-only
+build/ninja     build-only
+system/pkgconf  build-only
+lib/libevdev
+lib/eudev
+lib/mtdev       unless no-mtdev
+lib/libwacom    if libwacom
+lib/lua         if lua-plugins

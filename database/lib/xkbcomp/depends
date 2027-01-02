@@ -1,0 +1,5 @@
+lib/libx11
+lib/libxkbfile
+lib/xorgproto
+build/bison     build-only
+system/pkgconf  build-only

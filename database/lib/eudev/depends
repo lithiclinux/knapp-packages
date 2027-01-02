@@ -1,0 +1,5 @@
+build/gperf        build-only
+system/pkgconf     build-only
+system/kmod        unless no-kmod
+system/util-linux  if blkid
+lib/libselinux     if selinux

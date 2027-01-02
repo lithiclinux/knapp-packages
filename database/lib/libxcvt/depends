@@ -1,0 +1,3 @@
+build/meson     build-only
+build/ninja     build-only
+system/pkgconf  build-only

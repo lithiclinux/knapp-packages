@@ -1,0 +1,9 @@
+base/curl
+lib/openssl
+lib/zlib
+system/perl
+system/gettext
+lib/expat               if expat
+lib/pcre2               if libpcre2
+lib/tcl-tk              if tcltk
+system/ca-certificates  runtime-only

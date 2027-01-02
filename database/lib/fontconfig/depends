@@ -1,0 +1,6 @@
+lib/freetype
+lib/expat       unless libxml2
+lib/libxml2     if libxml2
+build/gperf     build-only
+python/python3  build-only
+system/pkgconf  build-only

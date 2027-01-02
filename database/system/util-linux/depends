@@ -1,0 +1,10 @@
+system/pkgconf   build-only
+lib/ncurses      unless no-ncursesw
+lib/zlib         unless no-libz
+lib/libmagic     unless no-libmagic
+lib/readline     unless no-readline
+lib/libcap-ng    unless no-cap-ng
+lib/libutempter  if utempter
+lib/cryptsetup   if cryptsetup
+lib/libselinux   if selinux
+lib/audit        if audit

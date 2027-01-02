@@ -1,0 +1,2 @@
+lib/openssl     if openssl
+system/pkgconf  build-only

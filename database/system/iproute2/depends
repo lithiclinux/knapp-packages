@@ -1,0 +1,5 @@
+system/pkgconf  build-only
+build/bison     build-only
+build/flex      build-only
+lib/libmnl
+lib/libbpf      if libbpf

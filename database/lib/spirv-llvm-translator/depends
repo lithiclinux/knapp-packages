@@ -1,0 +1,5 @@
+build/cmake        build-only
+build/ninja        build-only
+base/llvm
+lib/spirv-headers
+lib/spirv-tools

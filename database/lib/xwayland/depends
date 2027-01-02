@@ -1,0 +1,26 @@
+build/meson            build-only
+build/ninja            build-only
+system/pkgconf         build-only
+lib/wayland
+lib/wayland-protocols
+lib/pixman
+lib/libxfont2
+lib/libxkbfile
+lib/xorgproto
+lib/xtrans
+lib/libxau
+lib/libxdmcp
+lib/libxcvt
+lib/libxshmfence
+lib/libdrm             unless no-drm
+lib/libepoxy           unless no-glamor
+lib/mesa               unless no-glamor
+lib/libnettle
+lib/libmd              if sha1-libmd
+lib/openssl            if sha1-libcrypto
+lib/libgcrypt          if sha1-libgcrypt
+lib/libtirpc           if secure-rpc
+lib/libei              if xwayland-ei
+lib/libdecor           if libdecor
+lib/xkbcomp            runtime-only
+lib/xkeyboard-config   runtime-only

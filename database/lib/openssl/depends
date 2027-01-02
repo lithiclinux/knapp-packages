@@ -1,0 +1,5 @@
+system/perl             build-only
+system/ca-certificates  runtime-only
+lib/zlib                if zlib,zlib-dynamic
+lib/brotli              if brotli,brotli-dynamic
+lib/zstd                if zstd,zstd-dynamic

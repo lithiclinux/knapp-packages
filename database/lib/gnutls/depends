@@ -1,0 +1,11 @@
+lib/libnettle
+lib/gmp
+lib/libtasn1            unless included-libtasn1
+lib/libunistring        unless included-unistring
+lib/p11-kit             if p11-kit
+lib/libidn2             if idn
+lib/zlib                if zlib
+lib/brotli              if brotli
+lib/zstd                if zstd
+system/ca-certificates  runtime-only
+system/pkgconf          build-only

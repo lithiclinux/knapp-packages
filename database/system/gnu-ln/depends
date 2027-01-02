@@ -1,0 +1,5 @@
+lib/gmp         if libgmp
+lib/libselinux  if selinux
+system/acl      if acl
+system/attr     if xattr
+lib/libcap      if libcap

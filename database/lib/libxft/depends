@@ -1,0 +1,5 @@
+lib/freetype
+lib/fontconfig
+lib/libxrender
+lib/libx11
+system/pkgconf  build-only

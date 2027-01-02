@@ -1,0 +1,4 @@
+lib/zlib      if pcre2grep-libz
+system/bzip2  if pcre2grep-libbz2
+lib/libedit   if pcre2test-libedit
+lib/readline  if pcre2test-libreadline

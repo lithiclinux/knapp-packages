@@ -1,0 +1,31 @@
+build/meson                build-only
+build/ninja                build-only
+system/pkgconf             build-only
+python/python3             build-only
+python/mako                build-only
+python/pyyaml              build-only
+python/packaging           build-only
+build/bison                build-only
+build/flex                 build-only
+lib/glslang
+lib/libdrm
+lib/expat                  unless no-expat
+lib/zlib                   unless no-zlib
+lib/zstd                   unless no-zstd
+base/llvm                  unless no-llvm
+lib/spirv-llvm-translator  unless no-gallium-iris
+lib/spirv-tools            unless no-gallium-iris
+lib/libclc                 unless no-gallium-iris
+lib/libdisplay-info        unless no-display-info
+lib/wayland                unless no-wayland
+lib/wayland-protocols      unless no-wayland
+lib/libx11                 unless no-x11
+lib/libxcb                 unless no-x11
+lib/libxext                unless no-x11
+lib/libxfixes              unless no-x11
+lib/libxshmfence           unless no-x11
+lib/libxxf86vm             unless no-x11
+lib/libxrandr              unless no-x11
+lib/libglvnd               if glvnd
+lib/valgrind               if valgrind
+lib/lm-sensors             if lmsensors

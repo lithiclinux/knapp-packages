@@ -1,0 +1,5 @@
+build/meson     build-only
+build/ninja     build-only
+system/pkgconf  build-only
+lib/elogind     if logind-elogind
+lib/systemd     if logind-systemd

@@ -1,0 +1,8 @@
+lib/alsa-lib   if audio-alsa
+lib/tinyalsa   if audio-tinyalsa
+lib/jack       if audio-jack
+lib/libpulse   if audio-pulse
+lib/sdl        if audio-sdl
+lib/portaudio  if audio-portaudio
+lib/sndio      if audio-sndio
+build/nasm     build-only if yasm

@@ -1,0 +1,4 @@
+lib/libxcb
+lib/xcb-proto
+system/pkgconf  build-only
+python/python3  build-only

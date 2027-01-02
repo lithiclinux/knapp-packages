@@ -1,0 +1,6 @@
+lib/zlib      unless no-zlib
+system/bzip2  if bzip2
+lib/brotli    if brotli
+lib/libpng    if png
+lib/harfbuzz  if harfbuzz
+lib/librsvg   if librsvg

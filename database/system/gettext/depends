@@ -1,0 +1,3 @@
+lib/ncurses  if curses
+system/acl   if acl
+system/attr  if xattr

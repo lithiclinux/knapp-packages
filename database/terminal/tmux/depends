@@ -1,0 +1,8 @@
+lib/libevent
+lib/ncurses
+lib/utf8proc     unless no-utf8proc
+build/bison      build-only
+system/pkgconf   build-only
+lib/libutempter  if utempter
+lib/jemalloc     if jemalloc
+lib/systemd      if systemd
