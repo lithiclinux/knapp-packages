@@ -4,3 +4,4 @@ lib/libice
 lib/xorgproto
 lib/glib        if glib
 system/pkgconf  build-only
+system/perl        build-only if perl

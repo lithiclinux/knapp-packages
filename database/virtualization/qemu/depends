@@ -35,3 +35,4 @@ lib/spice-protocol  if spice-protocol
 lib/libxkbcommon    if xkbcommon
 lib/pipewire        if pipewire
 lib/libpulse        if pa
+system/gettext      if gettext

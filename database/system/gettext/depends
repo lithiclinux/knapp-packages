@@ -1,3 +1,5 @@
 lib/ncurses  if curses
 system/acl   if acl
 system/attr  if xattr
+system/bzip2       if bzip2
+system/git         build-only if git

@@ -3,3 +3,4 @@ lib/libxext
 lib/xorgproto
 system/pkgconf  build-only
 lib/libxt
+lib/glib           if glib

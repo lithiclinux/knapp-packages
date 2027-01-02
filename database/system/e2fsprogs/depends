@@ -1,4 +1,5 @@
 system/pkgconf     build-only
 system/util-linux  unless bundled-libuuid
+system/util-linux  unless bundled-libblkid
 lib/libarchive     if libarchive
-system/util-linux  if fuse2fs
+lib/libfuse        if fuse2fs

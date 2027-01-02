@@ -2,3 +2,4 @@ lib/libxcb
 lib/xorgproto
 lib/xtrans
 system/pkgconf  build-only
+system/perl        build-only if perl
