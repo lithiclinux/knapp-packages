@@ -31,6 +31,17 @@ build_package()
 	date '+%Y-%m-%d %H:%M:%S' > "$BUILD_LOGS/date"
 }
 
+install_package()
+{
+	: "${DESTDIR:?install_package: DESTDIR not set}"
+
+	if ! python3 -m pip install --root "$DESTDIR" --prefix "$PREFIX" --no-deps --no-index --ignore-installed "$TARGET"/dist/*.whl; then
+		printf "install_package: ERROR: failed to install '%s'\n" "$PACKAGE_NAME"
+		reset_logs
+		exit 1
+	fi
+}
+
 case "$1" in
 	'fetch_sources'|'prepare_build'|'build_package'|'install_package')
 		"$1"
