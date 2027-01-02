@@ -860,7 +860,9 @@
 | `--disable-install-examples` | `install-examples` | `--enable-install-examples` |
 | `--enable-bracketed-paste-default` | `no-bracketed-paste-default` | `--disable-bracketed-paste-default` |
 | `--without-curses` | `curses` | `--with-curses` |
+| `--with-curses` | `no-curses` | `--without-curses` |
 | `--without-shared-termcap-library` | `shared-termcap-library` | `--with-shared-termcap-library` |
+| `--with-shared-termcap-library` | `no-shared-termcap-library` | `--without-shared-termcap-library` |
 | `--enable-assembly` | `no-assembly` | `--disable-assembly` |
 | `--enable-fft` | `no-fft` | `--disable-fft` |
 | `--disable-old-fft-full` | `old-fft-full` | `--enable-old-fft-full` |

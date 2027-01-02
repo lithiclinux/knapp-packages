@@ -4,7 +4,7 @@ set_package_vars
 
 build_package()
 {
-	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" CXX="$CXX" CXXFLAGS="$CXXFLAGS" --enable-option-checking=fatal --enable-shared --disable-static --enable-multibyte --disable-year2038 --disable-install-examples --enable-bracketed-paste-default --without-curses --without-shared-termcap-library
+	set -- --prefix="$PREFIX" CC="$CC" CFLAGS="$CFLAGS" CXX="$CXX" CXXFLAGS="$CXXFLAGS" --enable-option-checking=fatal --enable-shared --disable-static --enable-multibyte --disable-year2038 --disable-install-examples --enable-bracketed-paste-default --with-curses --with-shared-termcap-library
 
 	if ! mkdir -p "$BUILD_LOGS"; then
 		printf "build_package: ERROR: failed to create build logs directory for '%s'\n" "$PACKAGE_NAME"
@@ -36,11 +36,11 @@ build_package()
 			'no-bracketed-paste-default')
 				set -- "$@" --disable-bracketed-paste-default
 				;;
-			'curses')
-				set -- "$@" --with-curses
+			'no-curses')
+				set -- "$@" --without-curses
 				;;
-			'shared-termcap-library')
-				set -- "$@" --with-shared-termcap-library
+			'no-shared-termcap-library')
+				set -- "$@" --without-shared-termcap-library
 				;;
 			*)
 				printf "build_package: ERROR: unrecognized attribute '%s' for '%s'\n" "$attribute" "$PACKAGE_NAME"

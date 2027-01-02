@@ -8,4 +8,4 @@ SOURCES="
 https://ftp.gnu.org/gnu/readline/readline-${VERSION}.tar.gz
 "
 
-BUILD_ATTRIBUTES='no-shared static no-multibyte no-largefile year2038 install-examples no-bracketed-paste-default curses shared-termcap-library'
+BUILD_ATTRIBUTES='no-shared static no-multibyte no-largefile year2038 install-examples no-bracketed-paste-default no-curses no-shared-termcap-library'
